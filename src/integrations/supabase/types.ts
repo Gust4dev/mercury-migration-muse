@@ -107,6 +107,93 @@ export type Database = {
           },
         ]
       }
+      campaign_partners: {
+        Row: {
+          campaign_id: string
+          partner_id: string
+        }
+        Insert: {
+          campaign_id: string
+          partner_id: string
+        }
+        Update: {
+          campaign_id?: string
+          partner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_partners_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_partners_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaigns: {
+        Row: {
+          budget: number
+          channels: string[]
+          created_at: string
+          description: string | null
+          end_date: string | null
+          goals: string | null
+          id: string
+          name: string
+          objective: string
+          product: string | null
+          results: string | null
+          segment: string | null
+          spent: number
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          budget?: number
+          channels?: string[]
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          goals?: string | null
+          id?: string
+          name: string
+          objective?: string
+          product?: string | null
+          results?: string | null
+          segment?: string | null
+          spent?: number
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          budget?: number
+          channels?: string[]
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          goals?: string | null
+          id?: string
+          name?: string
+          objective?: string
+          product?: string | null
+          results?: string | null
+          segment?: string | null
+          spent?: number
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           active: boolean
@@ -397,6 +484,65 @@ export type Database = {
         }
         Relationships: []
       }
+      link_clicks: {
+        Row: {
+          browser: string | null
+          campaign_id: string | null
+          created_at: string
+          destination_url: string | null
+          device: string | null
+          id: string
+          is_admin: boolean
+          is_bot: boolean
+          link_id: string
+          partner_id: string | null
+          referrer: string | null
+          session_id: string | null
+          utm: Json
+          visitor_id: string | null
+        }
+        Insert: {
+          browser?: string | null
+          campaign_id?: string | null
+          created_at?: string
+          destination_url?: string | null
+          device?: string | null
+          id?: string
+          is_admin?: boolean
+          is_bot?: boolean
+          link_id: string
+          partner_id?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          utm?: Json
+          visitor_id?: string | null
+        }
+        Update: {
+          browser?: string | null
+          campaign_id?: string | null
+          created_at?: string
+          destination_url?: string | null
+          device?: string | null
+          id?: string
+          is_admin?: boolean
+          is_bot?: boolean
+          link_id?: string
+          partner_id?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          utm?: Json
+          visitor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "link_clicks_link_id_fkey"
+            columns: ["link_id"]
+            isOneToOne: false
+            referencedRelation: "tracked_links"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_item_files: {
         Row: {
           created_at: string
@@ -646,6 +792,204 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      partner_deliverables: {
+        Row: {
+          campaign_id: string | null
+          content_type: string
+          created_at: string
+          done_date: string | null
+          due_date: string | null
+          evidence_url: string | null
+          id: string
+          notes: string | null
+          partner_id: string
+          post_url: string | null
+          status: string
+        }
+        Insert: {
+          campaign_id?: string | null
+          content_type: string
+          created_at?: string
+          done_date?: string | null
+          due_date?: string | null
+          evidence_url?: string | null
+          id?: string
+          notes?: string | null
+          partner_id: string
+          post_url?: string | null
+          status?: string
+        }
+        Update: {
+          campaign_id?: string | null
+          content_type?: string
+          created_at?: string
+          done_date?: string | null
+          due_date?: string | null
+          evidence_url?: string | null
+          id?: string
+          notes?: string | null
+          partner_id?: string
+          post_url?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_deliverables_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_deliverables_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_payments: {
+        Row: {
+          amount: number
+          campaign_id: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          kind: string
+          notes: string | null
+          paid_at: string | null
+          partner_id: string
+          receipt_url: string | null
+        }
+        Insert: {
+          amount: number
+          campaign_id?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          kind?: string
+          notes?: string | null
+          paid_at?: string | null
+          partner_id: string
+          receipt_url?: string | null
+        }
+        Update: {
+          amount?: number
+          campaign_id?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          kind?: string
+          notes?: string | null
+          paid_at?: string | null
+          partner_id?: string
+          receipt_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_payments_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_payments_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          city: string | null
+          commission_percent: number | null
+          compensation_type: string
+          contract_value: number
+          created_at: string
+          email: string | null
+          end_date: string | null
+          followers: number | null
+          full_name: string
+          goals: string | null
+          id: string
+          instagram: string | null
+          non_financial: string | null
+          notes: string | null
+          obligations: string | null
+          payment_frequency: string | null
+          photo_url: string | null
+          segments: string[]
+          start_date: string | null
+          state: string | null
+          status: string
+          tiktok: string | null
+          trade_name: string | null
+          updated_at: string
+          whatsapp: string | null
+          youtube: string | null
+        }
+        Insert: {
+          city?: string | null
+          commission_percent?: number | null
+          compensation_type?: string
+          contract_value?: number
+          created_at?: string
+          email?: string | null
+          end_date?: string | null
+          followers?: number | null
+          full_name: string
+          goals?: string | null
+          id?: string
+          instagram?: string | null
+          non_financial?: string | null
+          notes?: string | null
+          obligations?: string | null
+          payment_frequency?: string | null
+          photo_url?: string | null
+          segments?: string[]
+          start_date?: string | null
+          state?: string | null
+          status?: string
+          tiktok?: string | null
+          trade_name?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Update: {
+          city?: string | null
+          commission_percent?: number | null
+          compensation_type?: string
+          contract_value?: number
+          created_at?: string
+          email?: string | null
+          end_date?: string | null
+          followers?: number | null
+          full_name?: string
+          goals?: string | null
+          id?: string
+          instagram?: string | null
+          non_financial?: string | null
+          notes?: string | null
+          obligations?: string | null
+          payment_frequency?: string | null
+          photo_url?: string | null
+          segments?: string[]
+          start_date?: string | null
+          state?: string | null
+          status?: string
+          tiktok?: string | null
+          trade_name?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Relationships: []
       }
       payment_webhook_events: {
         Row: {
@@ -1419,6 +1763,107 @@ export type Database = {
         }
         Relationships: []
       }
+      tracked_link_destinations: {
+        Row: {
+          changed_at: string
+          destination_url: string
+          id: string
+          link_id: string
+        }
+        Insert: {
+          changed_at?: string
+          destination_url: string
+          id?: string
+          link_id: string
+        }
+        Update: {
+          changed_at?: string
+          destination_url?: string
+          id?: string
+          link_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tracked_link_destinations_link_id_fkey"
+            columns: ["link_id"]
+            isOneToOne: false
+            referencedRelation: "tracked_links"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tracked_links: {
+        Row: {
+          campaign_id: string | null
+          channel: string | null
+          content_type: string | null
+          created_at: string
+          destination_url: string
+          expires_at: string | null
+          id: string
+          name: string
+          notes: string | null
+          partner_id: string | null
+          product: string | null
+          segment: string | null
+          slug: string
+          status: string
+          updated_at: string
+          utm: Json
+        }
+        Insert: {
+          campaign_id?: string | null
+          channel?: string | null
+          content_type?: string | null
+          created_at?: string
+          destination_url: string
+          expires_at?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          partner_id?: string | null
+          product?: string | null
+          segment?: string | null
+          slug: string
+          status?: string
+          updated_at?: string
+          utm?: Json
+        }
+        Update: {
+          campaign_id?: string | null
+          channel?: string | null
+          content_type?: string | null
+          created_at?: string
+          destination_url?: string
+          expires_at?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          partner_id?: string | null
+          product?: string | null
+          segment?: string | null
+          slug?: string
+          status?: string
+          updated_at?: string
+          utm?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tracked_links_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tracked_links_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1482,6 +1927,17 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      resolve_tracked_link: {
+        Args: {
+          _referrer: string
+          _session: string
+          _slug: string
+          _ua: string
+          _utm: Json
+          _visitor: string
+        }
+        Returns: Json
       }
       submit_comunidade_lead: {
         Args: {

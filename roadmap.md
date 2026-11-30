@@ -20,3 +20,13 @@
 
 ## Pendências externas anteriores
 - [ ] Confirmar o cadastro da URL do webhook no painel do Mercado Pago (ação do usuário)
+
+## Mercury Admin (expansão do painel)
+- [x] Fase 1: Mercury Admin, menu por módulos recolhíveis, tema claro/escuro/sistema no Admin, rotas antigas preservadas
+- [x] Fase 2: embaixadores, campanhas, entregas, investimentos, links rastreáveis /r/slug com QR Code, cliques válidos e dashboard de marketing
+- [x] Fase 3 (parcial): origem dos cadastros da comunidade (30 dias) e tela de cadastros com exportação
+- [ ] Fase 3: registro de leads comerciais e contratos recorrentes atribuídos
+- [ ] Fase 4: status separados de pedido, produção, expedição, custos e rentabilidade Creatto
+- [ ] Fase 5: Loggi — aguarda credenciais e documentação de homologação da Loggi
+- [ ] Tema claro/escuro na loja, carrinho, checkout e área do cliente
+- [ ] Histórico de atividades e relatórios consolidados

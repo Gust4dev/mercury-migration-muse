@@ -37,6 +37,15 @@ import AdminTaxonomy from "./pages/admin/AdminTaxonomy.tsx";
 import AdminPedidos from "./pages/admin/AdminPedidos.tsx";
 import AdminCupons from "./pages/admin/AdminCupons.tsx";
 import AdminConfiguracoes from "./pages/admin/AdminConfiguracoes.tsx";
+import AdminGeral from "./pages/admin/AdminGeral.tsx";
+import PartnersDashboard from "./pages/admin/partners/PartnersDashboard.tsx";
+import Embaixadores from "./pages/admin/partners/Embaixadores.tsx";
+import Campanhas from "./pages/admin/partners/Campanhas.tsx";
+import LinksRastreaveis from "./pages/admin/partners/Links.tsx";
+import Entregas from "./pages/admin/partners/Entregas.tsx";
+import Investimentos from "./pages/admin/partners/Investimentos.tsx";
+import Comunidades from "./pages/admin/partners/Comunidades.tsx";
+import RedirectLink from "./pages/RedirectLink.tsx";
 
 const queryClient = new QueryClient();
 
@@ -85,9 +94,19 @@ const App = () => (
             <Route path="/loja/pedido" element={<PedidoPage />} />
             <Route path="/loja/conta" element={<ContaPage />} />
 
+            <Route path="/r/:slug" element={<RedirectLink />} />
+
             {/* Painel administrativo */}
             <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboard />} />
+              <Route index element={<AdminGeral />} />
+              <Route path="loja" element={<AdminDashboard />} />
+              <Route path="partners" element={<PartnersDashboard />} />
+              <Route path="partners/embaixadores" element={<Embaixadores />} />
+              <Route path="partners/campanhas" element={<Campanhas />} />
+              <Route path="partners/links" element={<LinksRastreaveis />} />
+              <Route path="partners/entregas" element={<Entregas />} />
+              <Route path="partners/investimentos" element={<Investimentos />} />
+              <Route path="comunidades" element={<Comunidades />} />
               <Route path="produtos" element={<AdminProdutos />} />
               <Route path="categorias" element={<AdminTaxonomy table="categories" title="Categorias" />} />
               <Route path="segmentos" element={<AdminTaxonomy table="segments" title="Segmentos" />} />

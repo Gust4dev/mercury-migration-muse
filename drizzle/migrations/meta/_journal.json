@@ -29,6 +29,13 @@
       "when": 1795464217172,
       "tag": "0003_comunidade_sheets_sync_status",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796065710103,
+      "tag": "0004_mercury_partners",
+      "breakpoints": true
     }
   ]
 }

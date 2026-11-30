@@ -1,3 +1,4 @@
+import { attributionFields } from "@/lib/attribution";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -78,7 +79,7 @@ export default function Comunidade() {
     const o: Record<string, string> = {};
     UTM_KEYS.forEach((k) => { const v = p.get(k); if (v) o[k] = v.slice(0, 200); });
     if (document.referrer) o.referrer = document.referrer.slice(0, 200);
-    return o;
+    return { ...o, ...attributionFields() };
   }, []);
 
   useEffect(() => {

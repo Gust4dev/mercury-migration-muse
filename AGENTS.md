@@ -4,3 +4,6 @@
 - Institutional authority, approved client media, software captures and verified cases are maintained in local typed content; empty or unapproved records stay hidden so presentation changes never require operational database or admin changes.
 - Institutional Brazil maps use simplified real UF GeoJSON geometry with content-driven coverage, preserving accurate boundaries when community indicators change.
 - Institutional Nexus media uses curated real captures with sensitive regions obscured, not the unredacted legacy demo or its login poster, to protect customer data.
+- Mercury Admin modules live under `src/pages/admin/` (Partners in `partners/`), styled by scoped tokens in `admin.css` on the `.mercury-admin` wrapper so the admin theme never leaks into institutional or store pages.
+- Tracked links resolve only through the `resolve_tracked_link` SECURITY DEFINER RPC at `/r/:slug`; destinations are validated by a DB trigger allowlist to prevent open redirects, and bot/admin clicks are flagged rather than dropped so metrics stay auditable.
+- Source attribution is first/last touch in localStorage with a 30-day window (`src/lib/attribution.ts`), merged into existing `utm` JSON on community leads to avoid changing the lead RPC.

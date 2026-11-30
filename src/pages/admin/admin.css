@@ -1,0 +1,24 @@
+/* Tokens do Mercury Admin, restritos ao layout do painel. */
+.mercury-admin { font-family: "Questrial", "Inter", sans-serif; }
+.mercury-admin h1, .mercury-admin h2, .mercury-admin h3 { font-family: "Questrial", sans-serif; }
+.mercury-admin.admin-light {
+  --background: 0 0% 97%;
+  --foreground: 0 0% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  --primary: 48 100% 47%;
+  --primary-foreground: 0 0% 6%;
+  --secondary: 0 0% 93%;
+  --secondary-foreground: 0 0% 12%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 38%;
+  --border: 0 0% 87%;
+  --input: 0 0% 82%;
+  --admin-sidebar: 0 0% 100%;
+  color-scheme: light;
+}
+.mercury-admin.admin-dark { --admin-sidebar: 0 0% 6%; color-scheme: dark; }
+.mercury-admin.admin-light .text-primary { color: hsl(42 100% 34%); }
+.mercury-admin.admin-light .bg-primary, .mercury-admin.admin-light .bg-primary .text-primary { color: hsl(0 0% 6%); }

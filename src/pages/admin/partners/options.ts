@@ -1,0 +1,12 @@
+export const SEGMENTS = ["Mercury GLP", "Mercury Farma", "Mercury Auto", "Creatto", "Mercury Nexus", "Vendi.Mais", "Mercury Gestora", "Outros"];
+export const CHANNELS = ["Instagram", "TikTok", "YouTube", "WhatsApp", "Grupos", "Tráfego pago", "E-mail", "Evento", "Outro"];
+const opt = (pairs: [string, string][]) => pairs.map(([value, label]) => ({ value, label }));
+export const PARTNER_STATUS = opt([["ativo", "Ativo"], ["pausado", "Pausado"], ["arquivado", "Arquivado"]]);
+export const COMPENSATION = opt([["semanal", "Pagamento semanal"], ["quinzenal", "Pagamento quinzenal"], ["mensal", "Pagamento mensal"], ["por_publicacao", "Por publicação"], ["comissao_venda", "Comissão por venda"], ["comissao_contrato", "Comissão por contrato"], ["comissao_conversao", "Comissão por conversão"], ["permuta", "Permuta"], ["hibrido", "Híbrido"], ["outro", "Outro"]]);
+export const OBJECTIVES = opt([["comunidade", "Aquisição de membros da comunidade"], ["creatto", "Venda de produtos Creatto"], ["trafego", "Gestão de tráfego"], ["nexus", "Mercury Nexus"], ["vendimais", "Vendi.Mais"], ["workshop", "Workshop"], ["evento", "Evento"], ["lancamento", "Lançamento"], ["leads", "Captação de leads"], ["institucional", "Divulgação institucional"], ["outro", "Outro"]]);
+export const CAMPAIGN_STATUS = opt([["planejada", "Planejada"], ["ativa", "Ativa"], ["pausada", "Pausada"], ["encerrada", "Encerrada"]]);
+export const CONTENT_TYPES = opt([["stories", "Stories"], ["reels", "Reels"], ["reels_collab", "Reels em colaboração"], ["feed", "Publicação no feed"], ["grupos", "Divulgação em grupos"], ["workshop", "Workshop"], ["conteudo", "Produção de conteúdo"], ["produto", "Divulgação de produto"], ["servico", "Divulgação de serviço"], ["outro", "Outro"]]);
+export const DELIVERY_STATUS = opt([["pendente", "Pendente"], ["realizada", "Realizada"], ["aprovada", "Aprovada"], ["reprovada", "Reprovada"]]);
+export const PAYMENT_KIND = opt([["contrato", "Valor contratado"], ["bonificacao", "Bonificação"], ["comissao", "Comissão"], ["custo_adicional", "Custo adicional"]]);
+export const labelOf = (list: { value: string; label: string }[], v: string) => list.find((o) => o.value === v)?.label ?? v ?? "—";
+export const fmtDate = (d?: string | null) => (d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString("pt-BR") : "—");
