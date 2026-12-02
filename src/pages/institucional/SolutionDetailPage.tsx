@@ -1,3 +1,4 @@
+import { breadcrumb } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import SEO from "@/components/SEO";
@@ -8,6 +9,13 @@ import Reveal from "@/components/institutional/Reveal";
 import { getSolution, solutionDetails } from "@/components/institutional/data";
 import { trackInstitutionalEvent, WHATSAPP_URL } from "@/components/institutional/config";
 
+const SOLUTION_SEO: Record<string, { title: string; description: string }> = {
+  "gestao-de-trafego": { title: "Gestão de Tráfego Pago (Google e Meta Ads) | Mercury", description: "Gestão de tráfego pago no Google Ads, Instagram e Facebook com foco em gerar clientes e vendas, com acompanhamento de resultados pela Mercury Gestora." },
+  "presenca-digital": { title: "Presença Digital: Sites, Google e Redes Sociais | Mercury", description: "Sites, Perfil da Empresa no Google, redes sociais e identidade visual para sua empresa ser encontrada e escolhida por novos clientes." },
+  automacao: { title: "Automação de Atendimento e WhatsApp | Mercury", description: "Automação de atendimento no WhatsApp, CRM e fluxos comerciais para responder mais rápido, organizar contatos e vender mais com a Mercury Nexus®." },
+  "inteligencia-comercial": { title: "Inteligência Comercial e Dashboards de Vendas | Mercury", description: "Inteligência comercial com indicadores, dashboards e análise de dados para decisões de marketing e vendas mais seguras na sua empresa." },
+};
+
 const SolutionDetailPage = () => {
   const { slug } = useParams();
   const solution = getSolution(slug);
@@ -16,8 +24,9 @@ const SolutionDetailPage = () => {
   return (
     <>
       <SEO
-        title={`${solution.name} | Mercury Gestora`}
-        description={solution.description}
+        title={SOLUTION_SEO[solution.slug]?.title ?? `${solution.name} | Mercury Gestora`}
+        description={SOLUTION_SEO[solution.slug]?.description ?? solution.description}
+        jsonLd={[breadcrumb([["Início", "/"], ["Soluções", "/solucoes"], [solution.name, `/solucoes/${solution.slug}`]]), { "@context": "https://schema.org", "@type": "Service", name: solution.name, description: solution.description, serviceType: solution.name, areaServed: "BR", provider: { "@type": "Organization", name: "Mercury Gestora", url: "https://mercurygestora.com.br" } }]}
         canonical={`/solucoes/${solution.slug}`}
         keywords={`${solution.name}, ${solution.services.join(", ")}, Mercury Gestora`}
       />

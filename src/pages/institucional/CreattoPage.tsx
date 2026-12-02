@@ -21,7 +21,7 @@ const products = [
 const CreattoPage = () => (
   <>
     <SEO
-      title="Creatto | Fabricação, Impressão 3D e Produtos Personalizados"
+      title="Creatto | Impressão 3D, Placas NFC e Brindes Personalizados"
       description="Conheça a Creatto, braço de fabricação e impressão 3D da Mercury, e os produtos personalizados comercializados na Mercury Loja."
       canonical="/creatto"
       keywords="Creatto, impressão 3D, produtos personalizados, placas NFC, produtos para empresas, Mercury Loja"

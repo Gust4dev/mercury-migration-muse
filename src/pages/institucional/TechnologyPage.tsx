@@ -19,7 +19,7 @@ const features = [
 const TechnologyPage = () => (
   <>
     <SEO
-      title="Mercury Nexus® | Tecnologia Proprietária Mercury"
+      title="Mercury Nexus® | CRM e Automação de Atendimento no WhatsApp"
       description="Conheça a Mercury Nexus®, plataforma proprietária da Mercury para atendimento, CRM, automação, relacionamento e inteligência comercial."
       canonical="/tecnologia"
       keywords="Mercury Nexus, plataforma de atendimento, CRM, automação comercial, remarketing, tecnologia proprietária Mercury"

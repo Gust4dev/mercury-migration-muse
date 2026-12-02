@@ -11,7 +11,7 @@ import { trackInstitutionalEvent } from "@/components/institutional/config";
 const SegmentsPage = () => (
   <>
     <SEO
-      title="Segmentos de Atuação | Mercury Gestora"
+      title="Marketing para Revendas de Gás, Farmácias e Autopeças | Mercury"
       description="Soluções especializadas da Mercury para revendas de gás, farmácias, drogarias e negócios do setor automotivo."
       canonical="/segmentos"
       keywords="Mercury GLP, Mercury Farma, Mercury Auto, marketing para revenda de gás, marketing para farmácias, marketing automotivo"

@@ -11,7 +11,7 @@ import { trackInstitutionalEvent, WHATSAPP_URL } from "@/components/institutiona
 const SolutionsPage = () => (
   <>
     <SEO
-      title="Soluções em Marketing e Tecnologia | Mercury Gestora"
+      title="Marketing Digital, Tráfego Pago e Automação | Mercury Gestora"
       description="Conheça as soluções da Mercury em aquisição de clientes, presença digital, atendimento, automação e inteligência comercial."
       canonical="/solucoes"
       keywords="soluções de marketing, gestão de tráfego, presença digital, automação comercial, inteligência comercial, Mercury Gestora"

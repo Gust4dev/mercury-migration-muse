@@ -1,3 +1,4 @@
+import { breadcrumb } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Navigate, useParams } from "react-router-dom";
 import SEO from "@/components/SEO";
@@ -16,7 +17,7 @@ const SegmentDetailPage = () => {
   const segment = getSegment(slug);
   if (!segment) return <Navigate to="/segmentos" replace />;
   return <>
-    <SEO title={`${segment.name} | Soluções para ${segment.shortName === "GLP" ? "Revendas de Gás" : segment.shortName === "Farma" ? "Farmácias" : "Setor Automotivo"}`} description={segment.description} canonical={`/segmentos/${segment.slug}`} keywords={`${segment.name}, ${segment.audiences.join(", ")}, marketing, tecnologia, inteligência comercial`} />
+    <SEO title={SEGMENT_SEO[segment.slug]?.title ?? `${segment.name} | Mercury Gestora`} description={SEGMENT_SEO[segment.slug]?.description ?? segment.description} jsonLd={breadcrumb([["Início", "/"], ["Segmentos", "/segmentos"], [segment.name, `/segmentos/${segment.slug}`]])} canonical={`/segmentos/${segment.slug}`} keywords={`${segment.name}, ${segment.audiences.join(", ")}, marketing, tecnologia, inteligência comercial`} />
     <InstitutionalLayout>
       <PageHero eyebrow={`SEGMENTOS / ${segment.name.toUpperCase()}`} title={segment.title} description={segment.description} logo={segment.logo} image={segment.image} imageAlt={segment.imageAlt} squareImage imageCaption={segment.imageIsIllustrative ? "Fotografia ilustrativa do segmento; não representa cliente ou operação da Mercury." : undefined}>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", `Interesse em ${segment.name}`)} className="institutional-button bg-institutional-yellow text-institutional-black">Converse com nossa equipe <ArrowUpRight size={17} /></a>
@@ -38,4 +39,10 @@ const SegmentDetailPage = () => {
     </InstitutionalLayout>
   </>;
 };
+const SEGMENT_SEO: Record<string, { title: string; description: string }> = {
+  glp: { title: "Marketing para Revenda de Gás (GLP) | Mercury GLP", description: "Marketing digital, WhatsApp, tráfego pago e tecnologia para revendas de gás GLP venderem mais botijões, fidelizarem clientes e organizarem pedidos e entregas." },
+  farma: { title: "Marketing para Farmácias e Drogarias | Mercury Farma", description: "Marketing digital, presença local no Google, atendimento por WhatsApp e inteligência comercial para farmácias e drogarias atraírem e fidelizarem clientes do bairro." },
+  auto: { title: "Marketing para Oficinas e Autopeças | Mercury Auto", description: "Marketing digital, tráfego pago e atendimento por WhatsApp para oficinas mecânicas, autopeças e negócios automotivos converterem orçamentos em vendas." },
+};
+
 export default SegmentDetailPage;

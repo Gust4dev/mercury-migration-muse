@@ -1,6 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /loja/checkout
+Disallow: /loja/carrinho
+Disallow: /loja/conta
+Disallow: /loja/pedido
+Disallow: /r/
 
 User-agent: Googlebot
 Allow: /
@@ -14,4 +20,4 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-Sitemap: https://mercury-migration-muse.lovable.app/sitemap.xml
+Sitemap: https://mercurygestora.com.br/sitemap.xml

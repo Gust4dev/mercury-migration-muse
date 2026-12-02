@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, INSTAGRAM_URL, trackInstitutionalEvent, WHATSAPP_URL } f
 const ContactPage = () => (
   <>
     <SEO
-      title="Contato | Fale com a Mercury Gestora"
+      title="Contato | Fale com um Especialista da Mercury Gestora"
       description="Converse com a equipe da Mercury Gestora sobre marketing, tecnologia, inteligência comercial, segmentos e projetos personalizados Creatto."
       canonical="/contato"
       keywords="contato Mercury Gestora, WhatsApp Mercury, orçamento marketing e tecnologia"

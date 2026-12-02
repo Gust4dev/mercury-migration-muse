@@ -130,7 +130,10 @@ export default function Comunidade() {
   return (
     <div className="min-h-screen bg-card text-foreground" style={{ fontFamily: "'Questrial', sans-serif" }}>
       <Helmet>
-        <title>Comunidade GLP Brasil | Mercury Gestora</title>
+        <title>Comunidade GLP Brasil | Grupo de Revendedores de Gás</title>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta property="og:url" content="https://mercurygestora.com.br/comunidade" />
+        <meta property="og:type" content="website" />
         <meta name="description" content="Comunidade gratuita para revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP." />
         <link rel="canonical" href="https://mercurygestora.com.br/comunidade" />
         <meta property="og:title" content="Faça parte da Comunidade GLP Brasil!" />

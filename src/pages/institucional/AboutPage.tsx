@@ -19,7 +19,7 @@ const brands = [
 const AboutPage = () => (
   <>
     <SEO
-      title="Sobre a Mercury Gestora | Marketing e Tecnologia"
+      title="Sobre a Mercury Gestora | Empresa de Marketing, Tecnologia e Vendas"
       description="Conheça a Mercury Gestora, sua atuação em marketing, tecnologia e inteligência comercial e as marcas que fazem parte da empresa."
       canonical="/sobre"
       keywords="Mercury Gestora, sobre a Mercury, empresa de tecnologia e marketing, Mercury Nexus, Vendi.Mais, Creatto"

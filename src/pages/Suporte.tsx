@@ -19,7 +19,7 @@ const Suporte = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Suporte e Contato — Fale com a Mercury Gestora"
+        title="Suporte ao Cliente | Mercury Gestora"
         description="Entre em contato com a Mercury Gestora pelo WhatsApp, Instagram ou e-mail. Suporte rápido para sua jornada de automação comercial e IA."
         canonical="/suporte"
         keywords="contato Mercury Gestora, suporte, WhatsApp, atendimento, fale conosco"
