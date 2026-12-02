@@ -1,5 +1,14 @@
 {
   "framework": "vite",
+  "headers": [
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/r/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/loja/:private(conta|carrinho|checkout|pedido)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
+  "redirects": [
+    { "source": "/vendi-mais", "destination": "/vendimais", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

@@ -1,6 +1,7 @@
 import { attributionFields } from "@/lib/attribution";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "@/components/SEO";
+import { breadcrumb } from "@/lib/seo";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -129,17 +130,7 @@ export default function Comunidade() {
 
   return (
     <div className="min-h-screen bg-card text-foreground" style={{ fontFamily: "'Questrial', sans-serif" }}>
-      <Helmet>
-        <title>Comunidade GLP Brasil | Grupo de Revendedores de Gás</title>
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta property="og:url" content="https://mercurygestora.com.br/comunidade" />
-        <meta property="og:type" content="website" />
-        <meta name="description" content="Comunidade gratuita para revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP." />
-        <link rel="canonical" href="https://mercurygestora.com.br/comunidade" />
-        <meta property="og:title" content="Faça parte da Comunidade GLP Brasil!" />
-        <meta property="og:description" content="Conecte-se gratuitamente com revendedores de gás de todo o Brasil." />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" />
-      </Helmet>
+      <SEO title="Comunidade GLP Brasil | Grupo de Revendedores de Gás" description="Comunidade gratuita para revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP." canonical="/comunidade" jsonLd={breadcrumb([["Início", "/"], ["Comunidade GLP Brasil", "/comunidade"]])} />
       <main className="mx-auto w-full max-w-md px-4 pt-6 pb-10 sm:py-12">
         <img src={logo} alt="Mercury Gestora" className="h-8 w-auto mx-auto mb-6" />
         <div className="flex flex-col items-center mb-6">

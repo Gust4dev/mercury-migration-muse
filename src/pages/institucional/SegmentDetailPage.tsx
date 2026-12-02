@@ -1,6 +1,7 @@
-import { breadcrumb } from "@/lib/seo";
+import { breadcrumb, serviceSchema } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
 import SEO from "@/components/SEO";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import PageHero from "@/components/institutional/PageHero";
@@ -15,11 +16,11 @@ import { trackInstitutionalEvent, WHATSAPP_URL } from "@/components/institutiona
 const SegmentDetailPage = () => {
   const { slug } = useParams();
   const segment = getSegment(slug);
-  if (!segment) return <Navigate to="/segmentos" replace />;
+  if (!segment) return <NotFound />;
   return <>
-    <SEO title={SEGMENT_SEO[segment.slug]?.title ?? `${segment.name} | Mercury Gestora`} description={SEGMENT_SEO[segment.slug]?.description ?? segment.description} jsonLd={breadcrumb([["Início", "/"], ["Segmentos", "/segmentos"], [segment.name, `/segmentos/${segment.slug}`]])} canonical={`/segmentos/${segment.slug}`} keywords={`${segment.name}, ${segment.audiences.join(", ")}, marketing, tecnologia, inteligência comercial`} />
+    <SEO title={SEGMENT_SEO[segment.slug]?.title ?? `${segment.name} | Mercury Gestora`} description={SEGMENT_SEO[segment.slug]?.description ?? segment.description} jsonLd={[breadcrumb([["Início", "/"], ["Segmentos", "/segmentos"], [segment.name, `/segmentos/${segment.slug}`]]), serviceSchema(segment.name, segment.description, `/segmentos/${segment.slug}`, segment.solutions)]} canonical={`/segmentos/${segment.slug}`} keywords={`${segment.name}, ${segment.audiences.join(", ")}, marketing, tecnologia, inteligência comercial`} />
     <InstitutionalLayout>
-      <PageHero eyebrow={`SEGMENTOS / ${segment.name.toUpperCase()}`} title={segment.title} description={segment.description} logo={segment.logo} image={segment.image} imageAlt={segment.imageAlt} squareImage imageCaption={segment.imageIsIllustrative ? "Fotografia ilustrativa do segmento; não representa cliente ou operação da Mercury." : undefined}>
+      <PageHero eyebrow={`SEGMENTOS / ${segment.name.toUpperCase()}`} title={segment.title} description={segment.description} logo={segment.logo} image={segment.image} imageSrcSet={segment.imageSrcSet} imageAlt={segment.imageAlt} squareImage imageCaption={segment.imageIsIllustrative ? "Fotografia ilustrativa do segmento; não representa cliente ou operação da Mercury." : undefined}>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", `Interesse em ${segment.name}`)} className="institutional-button bg-institutional-yellow text-institutional-black">Converse com nossa equipe <ArrowUpRight size={17} /></a>
       </PageHero>
       <section className="bg-institutional-white py-16 sm:py-20"><div className="institutional-container grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
@@ -35,6 +36,13 @@ const SegmentDetailPage = () => {
       <ClientGallery segment={segment.slug} />
       <RealCases segment={segment.slug} />
       {segment.slug === "glp" && <HomeCommunity />}
+      <section className="bg-institutional-white py-10"><nav aria-label={`Soluções para ${segment.name}`} className="institutional-container flex flex-wrap gap-x-8 gap-y-4">
+        <Link to="/solucoes/gestao-de-trafego" className="text-institutional-black underline underline-offset-4">Gestão de tráfego pago</Link>
+        <Link to="/solucoes/automacao" className="text-institutional-black underline underline-offset-4">Automação de WhatsApp</Link>
+        <Link to="/solucoes/inteligencia-comercial" className="text-institutional-black underline underline-offset-4">Remarketing e relacionamento</Link>
+        <Link to="/tecnologia" className="text-institutional-black underline underline-offset-4">Conhecer a plataforma Nexus</Link>
+        <Link to={segment.slug === "glp" ? "/loja/segmento/revenda-de-gas" : "/loja/catalogo"} className="text-institutional-black underline underline-offset-4">Produtos personalizados para sua empresa</Link>
+      </nav></section>
       <InstitutionalCta title={`Qual é o próximo passo da sua ${segment.shortName === "GLP" ? "revenda" : segment.shortName === "Farma" ? "farmácia" : "empresa"}?`} description={segment.description} />
     </InstitutionalLayout>
   </>;

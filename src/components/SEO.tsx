@@ -1,4 +1,6 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
+import { absoluteUrl, isPrivatePath, serializeJsonLd, SITE_URL } from "@/lib/seo";
 
 interface SEOProps {
   title: string;
@@ -11,24 +13,23 @@ interface SEOProps {
   noindex?: boolean;
 }
 
-const DEFAULT_OG_IMAGE =
-  "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6a42c4bc-cb79-4ebe-aea4-029c8c2380f4/id-preview-1c38ff42--5f624876-e9e5-45ae-960a-a735bb3de448.lovable.app-1774112411892.png";
-
-const SITE_URL = "https://mercurygestora.com.br";
-
 const SEO = ({
   title,
   description,
   canonical,
   keywords,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
   ogType = "website",
   jsonLd,
   noindex = false,
 }: SEOProps) => {
-  const fullCanonical = canonical.startsWith("http")
-    ? canonical
-    : `${SITE_URL}${canonical}`;
+  const { pathname } = useLocation();
+  const hidden = noindex || isPrivatePath(pathname);
+  const fullCanonical = absoluteUrl(canonical);
+  const image = ogImage ? absoluteUrl(ogImage) : undefined;
+  const robots = hidden
+    ? "noindex, nofollow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
   const jsonLdArray = jsonLd
     ? Array.isArray(jsonLd)
@@ -43,19 +44,11 @@ const SEO = ({
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={fullCanonical} />
-      {noindex ? (
-        <meta name="robots" content="noindex, nofollow" />
-      ) : (
-        <meta
-          name="robots"
-          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-        />
-      )}
-      <meta name="googlebot" content="index, follow" />
+      <meta name="robots" content={robots} />
+      <meta name="googlebot" content={robots} />
       <meta name="author" content="Mercury Gestora" />
-      <meta name="geo.region" content="BR-GO" />
-      <meta name="geo.placename" content="Goiânia" />
       <meta name="language" content="Portuguese" />
+      <link rel="alternate" hrefLang="pt-BR" href={fullCanonical} />
 
       {/* Open Graph */}
       <meta property="og:type" content={ogType} />
@@ -64,21 +57,30 @@ const SEO = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullCanonical} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={title} />
+      {image && <meta property="og:image" content={image} />}
+      {image && <meta property="og:image:alt" content={title} />}
 
       {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@mercurygestora" />
+      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      {image && <meta name="twitter:image" content={image} />}
+
+      {!hidden && <script type="application/ld+json">{serializeJsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${fullCanonical}#webpage`,
+        url: fullCanonical,
+        name: title,
+        description,
+        inLanguage: "pt-BR",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+      })}</script>}
 
       {jsonLdArray.map((data, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(data)}
+          {serializeJsonLd(data)}
         </script>
       ))}
     </Helmet>

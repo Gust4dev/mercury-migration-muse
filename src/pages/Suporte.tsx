@@ -27,7 +27,7 @@ const Suporte = () => {
       />
       <Navbar />
 
-      <section className="flex-1 bg-background pt-20 sm:pt-32 pb-10 sm:pb-24">
+      <main className="flex-1 bg-background pt-20 sm:pt-32 pb-10 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-4 lg:px-8">
           <div className="max-w-xl mx-auto text-center">
             <p className="text-primary font-heading font-semibold text-[11px] sm:text-sm uppercase tracking-[0.2em] mb-2 sm:mb-3 animate-fade-in-up">
@@ -74,7 +74,7 @@ const Suporte = () => {
             </div>
           </div>
         </div>
-      </section>
+      </main>
 
       <Footer />
     </div>

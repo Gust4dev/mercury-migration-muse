@@ -6,6 +6,7 @@ interface PageHeroProps {
   description: string;
   children?: ReactNode;
   image?: string;
+  imageSrcSet?: string;
   imageAlt?: string;
   imageCaption?: string;
   squareImage?: boolean;
@@ -13,7 +14,7 @@ interface PageHeroProps {
   logo?: string;
 }
 
-const PageHero = ({ eyebrow, title, description, children, image, imageAlt, imageCaption, squareImage = false, light = false, logo }: PageHeroProps) => (
+const PageHero = ({ eyebrow, title, description, children, image, imageSrcSet, imageAlt, imageCaption, squareImage = false, light = false, logo }: PageHeroProps) => (
   <section className={`${light ? "bg-institutional-light text-institutional-black" : "bg-institutional-black text-institutional-white"} pb-16 pt-32 sm:pb-20 sm:pt-40`}>
     <div className={`institutional-container grid items-center gap-10 ${image ? "lg:grid-cols-2 lg:gap-16" : ""}`}>
       <div className={image ? "" : "max-w-4xl"}>
@@ -26,7 +27,7 @@ const PageHero = ({ eyebrow, title, description, children, image, imageAlt, imag
       {image && (
         <figure>
           <div className={`${squareImage ? "aspect-square rounded-2xl" : "aspect-[4/3] rounded-sm"} overflow-hidden`}>
-            <img src={image} alt={imageAlt ?? ""} className="institutional-photo h-full w-full object-cover" />
+            <img src={image} srcSet={imageSrcSet} sizes="(min-width: 1024px) 48vw, 100vw" alt={imageAlt ?? ""} width={1200} height={squareImage ? 1200 : 900} loading="eager" fetchPriority="high" decoding="async" className="institutional-photo h-full w-full object-cover" />
           </div>
           {imageCaption && <figcaption className={`mt-2 text-xs ${light ? "text-institutional-muted" : "text-institutional-white/45"}`}>{imageCaption}</figcaption>}
         </figure>

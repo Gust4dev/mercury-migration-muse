@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Store } from "lucide-react";
 import SEO from "@/components/SEO";
+import { breadcrumb } from "@/lib/seo";
 import LojaLayout from "@/components/loja/LojaLayout";
 import ProductCard from "@/components/loja/ProductCard";
 import { fetchCategories, fetchProducts, fetchSegments, type ProductListItem } from "@/lib/loja/queries";
@@ -56,12 +57,7 @@ const LojaHome = () => {
         description="Placas NFC, QR Code, brindes corporativos, comunicação visual e materiais personalizados com a marca da sua empresa. Compre online na Mercury Loja."
         canonical="/loja"
         keywords="loja mercury, placas nfc, qr code avaliação google, brindes personalizados, comunicação visual, materiais personalizados empresa"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Store",
-          name: "Mercury Loja",
-          url: "https://mercurygestora.com.br/loja",
-        }}
+        jsonLd={breadcrumb([["Início", "/"], ["Loja", "/loja"]])}
       />
 
       <section className="border-b border-border bg-gradient-to-b from-[hsl(0_0%_7%)] to-background">

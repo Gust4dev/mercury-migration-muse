@@ -3,7 +3,8 @@ import { Star, ImageIcon } from "lucide-react";
 import { brl } from "@/lib/loja/pricing";
 import { productImage, type ProductListItem } from "@/lib/loja/queries";
 
-const ProductCard = ({ product }: { product: ProductListItem }) => {
+const ProductCard = ({ product, headingLevel = "h3" }: { product: ProductListItem; headingLevel?: "h2" | "h3" }) => {
+  const Heading = headingLevel;
   const image = productImage(product);
   const tiers = [...(product.quantity_pricing || [])].sort((a, b) => a.min_qty - b.min_qty);
   const bestTier = tiers[tiers.length - 1];
@@ -19,6 +20,9 @@ const ProductCard = ({ product }: { product: ProductListItem }) => {
             src={image}
             alt={product.product_images?.[0]?.alt || product.name}
             loading="lazy"
+            width={400}
+            height={400}
+            decoding="async"
             className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
@@ -42,9 +46,9 @@ const ProductCard = ({ product }: { product: ProductListItem }) => {
       </div>
 
       <div className="p-3 flex flex-col gap-1 flex-1">
-        <h3 className="text-sm font-medium leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+        <Heading className="text-sm font-medium leading-snug line-clamp-2 group-hover:text-primary transition-colors">
           {product.name}
-        </h3>
+        </Heading>
         {product.reviews_count > 0 && (
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             <Star className="h-3 w-3 fill-primary text-primary" />

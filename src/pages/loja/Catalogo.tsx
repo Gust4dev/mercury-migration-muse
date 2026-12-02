@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
 import SEO from "@/components/SEO";
+import { absoluteUrl, breadcrumb } from "@/lib/seo";
+import NotFound from "@/pages/NotFound";
 import LojaLayout from "@/components/loja/LojaLayout";
 import ProductCard from "@/components/loja/ProductCard";
 import {
@@ -22,6 +24,7 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
   const [segments, setSegments] = useState<Awaited<ReturnType<typeof fetchSegments>>>([]);
   const [loading, setLoading] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [taxonomiesLoaded, setTaxonomiesLoaded] = useState(false);
 
   const search = params.get("q") ?? "";
   const sort = (params.get("sort") as CatalogFilters["sort"]) ?? "relevance";
@@ -32,8 +35,11 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
   const segmentSlug = mode === "segmento" ? slug : params.get("segmento") ?? undefined;
 
   useEffect(() => {
-    fetchCategories().then(setCategories);
-    fetchSegments().then(setSegments);
+    Promise.all([fetchCategories(), fetchSegments()]).then(([c, s]) => {
+      setCategories(c);
+      setSegments(s);
+      setTaxonomiesLoaded(true);
+    });
   }, []);
 
   useEffect(() => {
@@ -59,6 +65,8 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
 
   const canonical =
     mode === "categoria" ? `/loja/categoria/${slug}` : mode === "segmento" ? `/loja/segmento/${slug}` : "/loja/catalogo";
+  const taxonomy = mode === "categoria" ? categories.find((c) => c.slug === slug) : mode === "segmento" ? segments.find((s) => s.slug === slug) : undefined;
+  const missingTaxonomy = mode !== "catalogo" && taxonomiesLoaded && !taxonomy;
 
   const Filters = (
     <div className="space-y-6">
@@ -128,12 +136,19 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
     </div>
   );
 
+  if (missingTaxonomy) return <NotFound />;
+
   return (
     <LojaLayout>
       <SEO
         title={`${title} | Mercury Loja`}
-        description={`${title} na Mercury Loja: produtos personalizados para empresas, com produção sob medida, frete calculado e aprovação de arte.`}
+        description={taxonomy?.description ? `${taxonomy.description} Conheça os produtos personalizados da Mercury Loja, com entrega para todo o Brasil.` : `${title} na Mercury Loja: produtos personalizados para empresas, com produção sob medida, frete calculado e aprovação de arte.`}
         canonical={canonical}
+        noindex={params.size > 0 || (mode !== "catalogo" && !taxonomiesLoaded) || (!loading && products.length === 0)}
+        jsonLd={[breadcrumb([["Início", "/"], ["Loja", "/loja"], [title, canonical]]), {
+          "@context": "https://schema.org", "@type": "ItemList", name: title,
+          itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: absoluteUrl(`/loja/produto/${p.slug}`) })),
+        }]}
       />
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
@@ -174,7 +189,7 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                 {products.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <ProductCard key={p.id} product={p} headingLevel="h2" />
                 ))}
               </div>
             )}

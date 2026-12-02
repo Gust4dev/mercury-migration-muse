@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
+import { isPrivatePath } from "@/lib/seo";
 import { CartProvider } from "@/lib/loja/cart";
 import Index from "./pages/Index.tsx";
 import VendiMais from "./pages/VendiMais.tsx";
@@ -55,6 +57,14 @@ const ScrollToTop = () => {
   return null;
 };
 
+const PrivatePageRobots = () => {
+  const { pathname } = useLocation();
+  return isPrivatePath(pathname) ? <Helmet>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
+  </Helmet> : null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -62,6 +72,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <PrivatePageRobots />
         <CartProvider>
           <Routes>
             <Route path="/" element={<Index />} />

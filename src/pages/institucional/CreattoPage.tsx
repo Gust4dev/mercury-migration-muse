@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import { breadcrumb, serviceSchema } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import PageHero from "@/components/institutional/PageHero";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
@@ -24,6 +25,7 @@ const CreattoPage = () => (
       title="Creatto | Impressão 3D, Placas NFC e Brindes Personalizados"
       description="Conheça a Creatto, braço de fabricação e impressão 3D da Mercury, e os produtos personalizados comercializados na Mercury Loja."
       canonical="/creatto"
+      jsonLd={[breadcrumb([["Início", "/"], ["Creatto", "/creatto"]]), serviceSchema("Creatto — desenvolvimento e fabricação", "Impressão 3D, desenvolvimento de produtos personalizados e soluções físicas com tecnologia NFC para empresas.", "/creatto")]}
       keywords="Creatto, impressão 3D, produtos personalizados, placas NFC, produtos para empresas, Mercury Loja"
     />
     <InstitutionalLayout>

@@ -1,5 +1,16 @@
 # Roadmap
 
+## SEO avançado — dezembro de 2026
+- [x] Planejar renderização híbrida/pré-renderização antes de migrar; produção somente após aprovação
+- [x] Auditar HTML inicial, metadados, semântica, rastreamento e desempenho real
+- [x] Corrigir dados estruturados, canônicas e indexação das páginas públicas e privadas
+- [x] Revisar imagens, links internos, sitemap e respostas de páginas inexistentes
+- [x] Verificar páginas no navegador e executar testes direcionados
+- [x] Entregar relatório técnico com limitações e configurações externas
+- [ ] Protótipo híbrido em Vercel Preview e HTTP 404 real — aguarda aprovação da proposta e acesso à implantação
+- [ ] Implantação de produção e alinhamento apex/www — somente após aprovação do usuário
+- [ ] Core Web Vitals e Search Console no domínio principal — aguardam dados/acesso externos
+
 ## Reformulação institucional
 - [x] Criar identidade, cabeçalho e rodapé isolados da área operacional
 - [x] Reconstruir a Home com os três pilares, segmentos, Nexus, Vendi.Mais, comunidade, Creatto e Mercury

@@ -1,4 +1,86 @@
-const SITE_URL = "https://mercurygestora.com.br";
+export const SITE_URL = "https://mercurygestora.com.br";
+
+export const absoluteUrl = (path: string) => new URL(path, `${SITE_URL}/`).href;
+
+export const isPrivatePath = (path: string) =>
+  /^\/(admin(?:\/|$)|r(?:\/|$)|loja\/(?:conta|carrinho|checkout|pedido)(?:\/|$))/.test(path);
+
+export const serializeJsonLd = (data: Record<string, unknown>) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
+
+export const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Mercury Gestora",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/favicon.png`,
+  taxID: "50.884.134/0001-90",
+  description: "Marketing, tecnologia e inteligência comercial para empresas.",
+  areaServed: { "@type": "Country", name: "Brasil" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+55-62-9361-8627",
+    contactType: "sales",
+    areaServed: "BR",
+    availableLanguage: "pt-BR",
+  },
+  sameAs: ["https://www.instagram.com/mercurygestora"],
+};
+
+export const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Mercury Gestora",
+  url: `${SITE_URL}/`,
+  inLanguage: "pt-BR",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
+export const serviceSchema = (name: string, description: string, path: string, services: string[] = []) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${absoluteUrl(path)}#service`,
+  url: absoluteUrl(path),
+  name,
+  description,
+  serviceType: services.length ? services : name,
+  areaServed: { "@type": "Country", name: "Brasil" },
+  provider: { "@id": `${SITE_URL}/#organization` },
+});
+
+interface SeoProduct {
+  id: string;
+  name: string;
+  slug: string;
+  sku?: string | null;
+  short_description?: string | null;
+  description?: string | null;
+  stock: number;
+  made_to_order: boolean;
+}
+
+export const productSchema = (product: SeoProduct, price: number, images: string[]) => ({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": `${absoluteUrl(`/loja/produto/${product.slug}`)}#product`,
+  name: product.name,
+  description: product.short_description || product.description || product.name,
+  ...(images.length ? { image: images.map(absoluteUrl) } : {}),
+  sku: product.sku || product.id,
+  brand: { "@type": "Brand", name: "Mercury Gestora" },
+  offers: {
+    "@type": "Offer",
+    price: price.toFixed(2),
+    priceCurrency: "BRL",
+    availability: product.made_to_order
+      ? "https://schema.org/MadeToOrder"
+      : product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    url: absoluteUrl(`/loja/produto/${product.slug}`),
+    seller: { "@id": `${SITE_URL}/#organization` },
+  },
+});
 
 export const breadcrumb = (items: [string, string][]) => ({
   "@context": "https://schema.org",

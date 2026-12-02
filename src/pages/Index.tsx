@@ -1,4 +1,5 @@
 import SEO from "@/components/SEO";
+import { website } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import HomeHero from "@/components/institutional/HomeHero";
 import HomeLogos from "@/components/institutional/HomeLogos";
@@ -12,32 +13,7 @@ import HomeAbout from "@/components/institutional/HomeAbout";
 import RealCases from "@/components/institutional/RealCases";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Mercury Gestora",
-    url: "https://mercurygestora.com.br",
-    inLanguage: "pt-BR",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Mercury Gestora",
-    url: "https://mercurygestora.com.br",
-    logo: "https://mercurygestora.com.br/favicon.png",
-    taxID: "50.884.134/0001-90",
-    description: "Empresa de marketing, tecnologia e inteligência comercial que desenvolve soluções para aquisição de clientes, atendimento, relacionamento e eficiência operacional.",
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+55-62-9361-8627",
-      contactType: "sales",
-      areaServed: "BR",
-      availableLanguage: ["Portuguese"],
-    },
-    sameAs: ["https://www.instagram.com/mercurygestora"],
-  },
-];
+const jsonLd = [website];
 
 const Index = () => (
   <>

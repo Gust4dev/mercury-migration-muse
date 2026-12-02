@@ -7,3 +7,7 @@
 - Mercury Admin modules live under `src/pages/admin/` (Partners in `partners/`), styled by scoped tokens in `admin.css` on the `.mercury-admin` wrapper so the admin theme never leaks into institutional or store pages.
 - Tracked links resolve only through the `resolve_tracked_link` SECURITY DEFINER RPC at `/r/:slug`; destinations are validated by a DB trigger allowlist to prevent open redirects, and bot/admin clicks are flagged rather than dropped so metrics stay auditable.
 - Source attribution is first/last touch in localStorage with a 30-day window (`src/lib/attribution.ts`), merged into existing `utm` JSON on community leads to avoid changing the lead RPC.
+- Route SEO uses the shared SEO helpers and component; private routes also have a router-level robots guard so loading and empty states cannot inherit indexable metadata.
+- Keep Vercel-specific crawler headers in the existing Vercel configuration only; Lovable hosting does not consume that configuration.
+- Product JSON-LD uses the currently displayed unit price and actual stock/made-to-order state; never emit speculative prices, reviews or inventory.
+- Responsive institutional segment images retain their approved originals and use local width variants declared in shared segment data so photo provenance and crop remain unchanged.

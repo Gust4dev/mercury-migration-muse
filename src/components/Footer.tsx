@@ -49,6 +49,7 @@ const Footer = () => {
               </a>
               <a
                 href="https://www.instagram.com/mercurygestora?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                aria-label="Instagram da Mercury Gestora"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:scale-110 transition-all active:scale-95"

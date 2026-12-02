@@ -1,32 +1,33 @@
-import { breadcrumb } from "@/lib/seo";
+import { breadcrumb, serviceSchema } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
 import SEO from "@/components/SEO";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import PageHero from "@/components/institutional/PageHero";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
 import Reveal from "@/components/institutional/Reveal";
-import { getSolution, solutionDetails } from "@/components/institutional/data";
+import { getSolution, solutionDetails, segmentDetails } from "@/components/institutional/data";
 import { trackInstitutionalEvent, WHATSAPP_URL } from "@/components/institutional/config";
 
 const SOLUTION_SEO: Record<string, { title: string; description: string }> = {
   "gestao-de-trafego": { title: "Gestão de Tráfego Pago (Google e Meta Ads) | Mercury", description: "Gestão de tráfego pago no Google Ads, Instagram e Facebook com foco em gerar clientes e vendas, com acompanhamento de resultados pela Mercury Gestora." },
-  "presenca-digital": { title: "Presença Digital: Sites, Google e Redes Sociais | Mercury", description: "Sites, Perfil da Empresa no Google, redes sociais e identidade visual para sua empresa ser encontrada e escolhida por novos clientes." },
+  "presenca-digital": { title: "Presença Digital e Perfil da Empresa no Google | Mercury", description: "Organize a presença digital da sua empresa e seu Perfil da Empresa no Google para facilitar a descoberta local, o contato e o relacionamento com clientes." },
   automacao: { title: "Automação de Atendimento e WhatsApp | Mercury", description: "Automação de atendimento no WhatsApp, CRM e fluxos comerciais para responder mais rápido, organizar contatos e vender mais com a Mercury Nexus®." },
-  "inteligencia-comercial": { title: "Inteligência Comercial e Dashboards de Vendas | Mercury", description: "Inteligência comercial com indicadores, dashboards e análise de dados para decisões de marketing e vendas mais seguras na sua empresa." },
+  "inteligencia-comercial": { title: "Inteligência Comercial e Remarketing | Mercury Gestora", description: "Estruture relacionamento, remarketing e recuperação de clientes com análise de dados comerciais e estratégias de recorrência da Mercury Gestora." },
 };
 
 const SolutionDetailPage = () => {
   const { slug } = useParams();
   const solution = getSolution(slug);
-  if (!solution) return <Navigate to="/solucoes" replace />;
+  if (!solution) return <NotFound />;
 
   return (
     <>
       <SEO
         title={SOLUTION_SEO[solution.slug]?.title ?? `${solution.name} | Mercury Gestora`}
         description={SOLUTION_SEO[solution.slug]?.description ?? solution.description}
-        jsonLd={[breadcrumb([["Início", "/"], ["Soluções", "/solucoes"], [solution.name, `/solucoes/${solution.slug}`]]), { "@context": "https://schema.org", "@type": "Service", name: solution.name, description: solution.description, serviceType: solution.name, areaServed: "BR", provider: { "@type": "Organization", name: "Mercury Gestora", url: "https://mercurygestora.com.br" } }]}
+        jsonLd={[breadcrumb([["Início", "/"], ["Soluções", "/solucoes"], [solution.name, `/solucoes/${solution.slug}`]]), serviceSchema(solution.name, solution.description, `/solucoes/${solution.slug}`, solution.services)]}
         canonical={`/solucoes/${solution.slug}`}
         keywords={`${solution.name}, ${solution.services.join(", ")}, Mercury Gestora`}
       />
@@ -86,6 +87,8 @@ const SolutionDetailPage = () => {
             {solutionDetails.filter((item) => item.slug !== solution.slug).map((item) => (
               <Link key={item.slug} to={`/solucoes/${item.slug}`} className="inline-flex items-center gap-2 text-institutional-black hover:text-institutional-muted">{item.name}<ArrowRight size={14} /></Link>
             ))}
+            {segmentDetails.map((segment) => <Link key={segment.slug} to={`/segmentos/${segment.slug}`} className="text-institutional-black underline underline-offset-4">{segment.name}</Link>)}
+            <Link to="/tecnologia" className="text-institutional-black underline underline-offset-4">Plataforma Nexus</Link>
           </div>
         </section>
         <InstitutionalCta title={`Vamos conversar sobre ${solution.name.toLowerCase()}?`} description="Conte para nossa equipe como sua empresa trabalha hoje e quais desafios você precisa resolver." />

@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import SEO from "@/components/SEO";
+import { Link } from "react-router-dom";
+import { breadcrumb, serviceSchema } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import PageHero from "@/components/institutional/PageHero";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
@@ -22,6 +24,7 @@ const TechnologyPage = () => (
       title="Mercury Nexus® | CRM e Automação de Atendimento no WhatsApp"
       description="Conheça a Mercury Nexus®, plataforma proprietária da Mercury para atendimento, CRM, automação, relacionamento e inteligência comercial."
       canonical="/tecnologia"
+      jsonLd={[breadcrumb([["Início", "/"], ["Mercury Nexus®", "/tecnologia"]]), serviceSchema("Mercury Nexus®", "Plataforma proprietária de atendimento, CRM, automação, relacionamento e inteligência comercial.", "/tecnologia", features.map(([name]) => name))]}
       keywords="Mercury Nexus, plataforma de atendimento, CRM, automação comercial, remarketing, tecnologia proprietária Mercury"
     />
     <InstitutionalLayout>
@@ -61,6 +64,11 @@ const TechnologyPage = () => (
           </div>
         </div>
       </section>
+      <section className="bg-institutional-light py-10"><nav aria-label="Soluções conectadas à Nexus" className="institutional-container flex flex-wrap gap-6">
+        <Link to="/solucoes/automacao" className="text-institutional-black underline underline-offset-4">Automação de atendimento no WhatsApp</Link>
+        <Link to="/solucoes/inteligencia-comercial" className="text-institutional-black underline underline-offset-4">Inteligência comercial e remarketing</Link>
+        <Link to="/vendimais" className="text-institutional-black underline underline-offset-4">Solução Vendi.Mais®</Link>
+      </nav></section>
       <InstitutionalCta title="Veja como a Mercury Nexus® pode fazer parte da sua operação." description="Converse com nossa equipe sobre atendimento, relacionamento, automação e organização comercial." />
     </InstitutionalLayout>
   </>

@@ -10,14 +10,40 @@ Disallow: /r/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /loja/checkout
+Disallow: /loja/carrinho
+Disallow: /loja/conta
+Disallow: /loja/pedido
+Disallow: /r/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /loja/checkout
+Disallow: /loja/carrinho
+Disallow: /loja/conta
+Disallow: /loja/pedido
+Disallow: /r/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /admin
+Disallow: /loja/checkout
+Disallow: /loja/carrinho
+Disallow: /loja/conta
+Disallow: /loja/pedido
+Disallow: /r/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /admin
+Disallow: /loja/checkout
+Disallow: /loja/carrinho
+Disallow: /loja/conta
+Disallow: /loja/pedido
+Disallow: /r/
 
 Sitemap: https://mercurygestora.com.br/sitemap.xml

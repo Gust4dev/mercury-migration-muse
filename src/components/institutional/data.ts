@@ -1,6 +1,12 @@
 import glpImage from "@/assets/institutional/glp-cliente.webp";
 import farmaImage from "@/assets/institutional/farma-cliente.webp";
 import autoImage from "@/assets/institutional/auto-cliente.webp";
+import glpSmall from "@/assets/institutional/glp-cliente-480.webp";
+import glpMedium from "@/assets/institutional/glp-cliente-800.webp";
+import farmaSmall from "@/assets/institutional/farma-cliente-480.webp";
+import farmaMedium from "@/assets/institutional/farma-cliente-800.webp";
+import autoSmall from "@/assets/institutional/auto-cliente-480.webp";
+import autoMedium from "@/assets/institutional/auto-cliente-800.webp";
 
 export interface SolutionDetail {
   slug: string;
@@ -131,6 +137,7 @@ export interface SegmentDetail {
   description: string;
   introduction: string;
   image: string;
+  imageSrcSet: string;
   imageAlt: string;
   imageIsIllustrative: boolean;
   audiences: string[];
@@ -156,6 +163,7 @@ export const segmentDetails: SegmentDetail[] = [
     introduction:
       "A Mercury GLP reúne aquisição de clientes, presença no Google, atendimento e relacionamento em uma atuação desenhada para a rotina de quem vende e entrega gás de cozinha.",
     image: glpImage,
+    imageSrcSet: `${glpSmall} 480w, ${glpMedium} 800w, ${glpImage} 900w`,
     imageAlt: "Botijões de gás organizados na revenda de um cliente da Mercury GLP",
     imageIsIllustrative: false,
     audiences: ["Revendas de gás de cozinha", "Distribuidoras e pontos de venda", "Operações de entrega de GLP"],
@@ -187,6 +195,7 @@ export const segmentDetails: SegmentDetail[] = [
     introduction:
       "A Mercury Farma conecta marketing e tecnologia à rotina de farmácias e drogarias, respeitando a importância da conveniência, da confiança e do atendimento local.",
     image: farmaImage,
+    imageSrcSet: `${farmaSmall} 480w, ${farmaMedium} 800w, ${farmaImage} 960w`,
     imageAlt: "Interior da farmácia de um cliente da Mercury Farma",
     imageIsIllustrative: false,
     audiences: ["Farmácias independentes", "Drogarias e redes regionais", "Operações com atendimento local e digital"],
@@ -219,6 +228,7 @@ export const segmentDetails: SegmentDetail[] = [
     introduction:
       "A Mercury Auto ajuda negócios do setor a apresentar melhor seus produtos e serviços, organizar contatos e construir uma operação comercial mais eficiente.",
     image: autoImage,
+    imageSrcSet: `${autoSmall} 480w, ${autoMedium} 800w, ${autoImage} 960w`,
     imageAlt: "Veículos e peças no estabelecimento de um cliente da Mercury Auto",
     imageIsIllustrative: false,
     audiences: ["Autopeças e lojas de pneus", "Borracharias e lojas de rodas", "Oficinas e negócios automotivos"],

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Check, ImageIcon, Minus, Plus, ShieldCheck, Star } from "lucide-react";
 import SEO from "@/components/SEO";
+import { breadcrumb, productSchema } from "@/lib/seo";
+import NotFound from "@/pages/NotFound";
 import LojaLayout from "@/components/loja/LojaLayout";
 import ShippingCalculator from "@/components/loja/ShippingCalculator";
 import { useToast } from "@/hooks/use-toast";
@@ -106,22 +108,14 @@ const ProdutoPage = () => {
   if (loading) {
     return (
       <LojaLayout>
+        <SEO title="Produto | Mercury Loja" description="Conheça os produtos personalizados da Mercury Loja." canonical={`/loja/produto/${slug ?? ""}`} noindex />
         <div className="container mx-auto px-4 py-20 text-muted-foreground">Carregando produto...</div>
       </LojaLayout>
     );
   }
 
   if (!product) {
-    return (
-      <LojaLayout>
-        <div className="container mx-auto px-4 py-20 text-center">
-          <h1 className="font-heading text-2xl font-bold">Produto não encontrado</h1>
-          <Link to="/loja/catalogo" className="text-primary hover:underline mt-3 inline-block">
-            Voltar ao catálogo
-          </Link>
-        </div>
-      </LojaLayout>
-    );
+    return <NotFound />;
   }
 
   // Preço base já com as variações escolhidas; a faixa por quantidade continua valendo.
@@ -134,9 +128,9 @@ const ProdutoPage = () => {
 
   const selectedVariantList = variants
     .filter((v) => selection[v.id])
-    .map((v) => {
-      const option = v.product_variant_options.find((o) => o.id === selection[v.id])!;
-      return { variantId: v.id, variant: v.name, optionId: option.id, option: option.label };
+    .flatMap((v) => {
+      const option = v.product_variant_options.find((o) => o.id === selection[v.id]);
+      return option ? [{ variantId: v.id, variant: v.name, optionId: option.id, option: option.label }] : [];
     });
 
   const handleAdd = () => {
@@ -180,23 +174,7 @@ const ProdutoPage = () => {
         }
         canonical={`/loja/produto/${product.slug}`}
         ogType="product"
-        ogImage={images[0]?.url}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: product.name,
-          description: product.short_description || product.description || product.name,
-          image: images.map((i) => i.url),
-          sku: product.sku || product.id,
-          brand: { "@type": "Brand", name: "Mercury Gestora" },
-          offers: {
-            "@type": "Offer",
-            price: Number(product.price).toFixed(2),
-            priceCurrency: "BRL",
-            availability: "https://schema.org/InStock",
-            url: `https://mercurygestora.com.br/loja/produto/${product.slug}`,
-          },
-        }}
+        jsonLd={[productSchema(product, unit, images.map((i) => i.url)), breadcrumb([["Início", "/"], ["Loja", "/loja"], [product.name, `/loja/produto/${product.slug}`]])]}
       />
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
@@ -214,6 +192,10 @@ const ProdutoPage = () => {
                 <img
                   src={images[activeImage].url}
                   alt={images[activeImage].alt || product.name}
+                  width={800}
+                  height={800}
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -230,7 +212,7 @@ const ProdutoPage = () => {
                       i === activeImage ? "border-primary" : "border-border"
                     }`}
                   >
-                    <img src={img.url} alt={img.alt || product.name} className="h-full w-full object-cover" />
+                    <img src={img.url} alt={img.alt || product.name} width={64} height={64} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
