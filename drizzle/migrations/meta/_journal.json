@@ -36,6 +36,20 @@
       "when": 1796065710103,
       "tag": "0004_mercury_partners",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796255355485,
+      "tag": "0005_institutional_indicators_and_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796255460341,
+      "tag": "0006_institutional_initiatives",
+      "breakpoints": true
     }
   ]
 }

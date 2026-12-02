@@ -157,11 +157,11 @@ export const segmentDetails: SegmentDetail[] = [
       { title: "Do WhatsApp ao pedido", text: "Organizamos o atendimento e a automação comercial para dar continuidade às conversas e apoiar a rotina de quem vende e entrega gás.", services: ["Atendimento pelo WhatsApp", "Automação comercial", "Análise de resultados"] },
       { title: "A próxima compra também importa", text: "Acompanhamos o relacionamento com sua carteira para recuperar clientes e criar oportunidades de recorrência, respeitando o contexto de cada consumidor.", services: ["Recuperação de clientes", "Remarketing", "Recorrência de pedidos", "Comunidade Mercury GLP Brasil"] },
     ],
-    title: "Sua revenda precisa ser encontrada quando o cliente precisa de gás.",
+    title: "Mercury GLP: marketing e tecnologia para revendas de gás.",
     description:
       "Ajudamos revendas de GLP a conquistar novos consumidores, aumentar a recorrência de pedidos e melhorar suas operações comerciais por meio de marketing, tecnologia e inteligência comercial.",
     introduction:
-      "A Mercury GLP reúne aquisição de clientes, presença no Google, atendimento e relacionamento em uma atuação desenhada para a rotina de quem vende e entrega gás de cozinha.",
+      "A Mercury GLP é a vertical da Mercury Gestora especializada no desenvolvimento comercial de revendas de gás. Integra Google Ads e Meta Ads, otimização do Perfil da Empresa no Google, automação com a Mercury Nexus®, remarketing e comunidade empresarial nacional, em uma atuação desenhada para a rotina de quem vende e entrega gás de cozinha.",
     image: glpImage,
     imageSrcSet: `${glpSmall} 480w, ${glpMedium} 800w, ${glpImage} 900w`,
     imageAlt: "Botijões de gás organizados na revenda de um cliente da Mercury GLP",
@@ -189,7 +189,7 @@ export const segmentDetails: SegmentDetail[] = [
       { title: "Atendimento que aproxima", text: "Conectamos atendimento e relacionamento para acompanhar as necessidades dos consumidores sem perder o cuidado e a confiança que o setor exige.", services: ["Atendimento", "Relacionamento com consumidores"] },
       { title: "Relacionamento além da primeira compra", text: "Apoiamos a organização comercial e ações de fidelização para que a farmácia esteja mais presente na rotina de seus clientes.", services: ["Fidelização", "Recorrência de compras", "Organização comercial"] },
     ],
-    title: "Sua farmácia mais presente na rotina dos seus clientes.",
+    title: "Mercury Farma: marketing e relacionamento para farmácias.",
     description:
       "Desenvolvemos estratégias de marketing, relacionamento e tecnologia para ajudar farmácias e drogarias a fortalecer sua presença local e ampliar oportunidades comerciais.",
     introduction:
@@ -222,7 +222,7 @@ export const segmentDetails: SegmentDetail[] = [
       { title: "Transformar contatos em oportunidades", text: "Organizamos o atendimento comercial e as solicitações de orçamento para dar continuidade às conversas com contexto e clareza.", services: ["Atendimento comercial", "Solicitações de orçamento"] },
       { title: "Não deixar boas oportunidades para trás", text: "Acompanhamos orçamentos e relacionamentos para recuperar oportunidades e manter a empresa próxima de quem já conhece seu trabalho.", services: ["Recuperação de oportunidades", "Relacionamento com clientes"] },
     ],
-    title: "Conectamos sua empresa a quem precisa dos seus produtos e serviços.",
+    title: "Mercury Auto: marketing para negócios automotivos.",
     description:
       "Soluções de marketing, tecnologia e inteligência comercial para autopeças, borracharias, lojas de pneus, rodas e outros negócios do mercado automotivo.",
     introduction:

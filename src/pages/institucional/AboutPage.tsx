@@ -14,6 +14,8 @@ const brands = [
   ["Vendi.Mais®", "Solução comercial integrada que combina aquisição de clientes, atendimento, relacionamento e tecnologia."],
   ["Mercury GLP, Farma e Auto", "Verticais especializadas nas realidades de revendas de gás, farmácias e negócios automotivos."],
   ["Creatto", "Desenvolvimento de produtos, fabricação e impressão 3D, com comercialização pela Mercury Loja."],
+  ["Comunidade Mercury GLP Brasil", "Iniciativa empresarial nacional no WhatsApp para conectar profissionais do setor de revenda de gás."],
+  ["Mercury Loja", "Canal de comercialização de produtos e soluções para presença digital, experiência do cliente e materiais personalizados."],
 ];
 
 const AboutPage = () => (
@@ -27,8 +29,8 @@ const AboutPage = () => (
     <InstitutionalLayout>
       <PageHero
         eyebrow="QUEM SOMOS"
-        title="Tecnologia feita por pessoas. Estratégia construída para negócios reais."
-        description="A Mercury Gestora nasceu com o propósito de aproximar empresas das oportunidades proporcionadas pela tecnologia."
+        title="Mercury Gestora: uma empresa, diferentes especializações."
+        description="Empresa brasileira de marketing, tecnologia, automação comercial e inteligência comercial para o desenvolvimento empresarial."
       >
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", "Página sobre a Mercury")} className="institutional-button bg-institutional-yellow text-institutional-black">Fale com nossa equipe <ArrowUpRight size={17} /></a>
       </PageHero>
@@ -64,6 +66,9 @@ const AboutPage = () => (
             <Link to="/solucoes" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Conhecer soluções</Link>
             <Link to="/segmentos" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Explorar segmentos</Link>
             <Link to="/creatto" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Conhecer a Creatto</Link>
+            <Link to="/segmentos/glp" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Ecossistema GLP e iniciativas educacionais</Link>
+            <Link to="/comunidade" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Comunidade Mercury GLP Brasil</Link>
+            <Link to="/loja" className="text-institutional-black underline decoration-institutional-yellow decoration-2 underline-offset-8">Mercury Loja</Link>
           </div>
         </div>
       </section>

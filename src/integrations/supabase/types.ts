@@ -495,6 +495,129 @@ export type Database = {
         }
         Relationships: []
       }
+      institutional_indicator_history: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after_data: Json | null
+          before_data: Json | null
+          created_at: string
+          id: string
+          indicator_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          id?: string
+          indicator_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          id?: string
+          indicator_id?: string
+        }
+        Relationships: []
+      }
+      institutional_indicators: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          last_updated: string | null
+          methodology: string
+          name: string
+          pages: string[]
+          prefix: string
+          published: boolean
+          segment: string
+          sort_order: number
+          source: string
+          suffix: string
+          updated_at: string
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          last_updated?: string | null
+          methodology?: string
+          name: string
+          pages?: string[]
+          prefix?: string
+          published?: boolean
+          segment: string
+          sort_order?: number
+          source?: string
+          suffix?: string
+          updated_at?: string
+          value: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          last_updated?: string | null
+          methodology?: string
+          name?: string
+          pages?: string[]
+          prefix?: string
+          published?: boolean
+          segment?: string
+          sort_order?: number
+          source?: string
+          suffix?: string
+          updated_at?: string
+          value?: number
+        }
+        Relationships: []
+      }
+      institutional_initiatives: {
+        Row: {
+          description: string
+          destination: string | null
+          id: string
+          name: string
+          published: boolean
+          segment: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          destination?: string | null
+          id?: string
+          name: string
+          published?: boolean
+          segment?: string
+          sort_order?: number
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          destination?: string | null
+          id?: string
+          name?: string
+          published?: boolean
+          segment?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       link_clicks: {
         Row: {
           browser: string | null

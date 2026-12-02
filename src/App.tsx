@@ -40,6 +40,8 @@ import AdminPedidos from "./pages/admin/AdminPedidos.tsx";
 import AdminCupons from "./pages/admin/AdminCupons.tsx";
 import AdminConfiguracoes from "./pages/admin/AdminConfiguracoes.tsx";
 import AdminGeral from "./pages/admin/AdminGeral.tsx";
+import IndicadoresInstitucionais from "./pages/admin/IndicadoresInstitucionais.tsx";
+import IniciativasInstitucionais from "./pages/admin/IniciativasInstitucionais.tsx";
 import PartnersDashboard from "./pages/admin/partners/PartnersDashboard.tsx";
 import Embaixadores from "./pages/admin/partners/Embaixadores.tsx";
 import Campanhas from "./pages/admin/partners/Campanhas.tsx";
@@ -118,6 +120,8 @@ const App = () => (
               <Route path="partners/entregas" element={<Entregas />} />
               <Route path="partners/investimentos" element={<Investimentos />} />
               <Route path="comunidades" element={<Comunidades />} />
+              <Route path="indicadores-institucionais" element={<IndicadoresInstitucionais />} />
+              <Route path="iniciativas-institucionais" element={<IniciativasInstitucionais />} />
               <Route path="produtos" element={<AdminProdutos />} />
               <Route path="categorias" element={<AdminTaxonomy table="categories" title="Categorias" />} />
               <Route path="segmentos" element={<AdminTaxonomy table="segments" title="Segmentos" />} />

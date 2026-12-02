@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Store } from "lucide-react";
 import SEO from "@/components/SEO";
 import { breadcrumb } from "@/lib/seo";
+import InstitutionalIndicators from "@/components/institutional/InstitutionalIndicators";
 import LojaLayout from "@/components/loja/LojaLayout";
 import ProductCard from "@/components/loja/ProductCard";
 import { fetchCategories, fetchProducts, fetchSegments, type ProductListItem } from "@/lib/loja/queries";
@@ -72,6 +73,7 @@ const LojaHome = () => {
             Placas NFC e QR Code, brindes corporativos, comunicação visual e materiais personalizados com o logo,
             as cores e os dados da sua empresa.
           </p>
+          <p className="text-muted-foreground mt-3 max-w-2xl text-sm">A Mercury Loja integra o ecossistema da Mercury Gestora e comercializa produtos da <Link to="/creatto" className="underline underline-offset-4">Creatto</Link>, sua frente de desenvolvimento, fabricação e impressão 3D.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Link
               to="/loja/catalogo"
@@ -131,6 +133,7 @@ const LojaHome = () => {
         </section>
       )}
 
+      <InstitutionalIndicators path="/loja" operational />
       {!loading && featured.length === 0 && (
         <div className="container mx-auto px-4 lg:px-8 py-16 text-center text-muted-foreground">
           O catálogo está sendo preparado. Em breve os primeiros produtos aparecem aqui.

@@ -16,7 +16,9 @@ export const organization = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.png`,
   taxID: "50.884.134/0001-90",
-  description: "Marketing, tecnologia e inteligência comercial para empresas.",
+  description: "Empresa brasileira de marketing, tecnologia, automação e inteligência comercial para o desenvolvimento empresarial.",
+  knowsAbout: ["Marketing digital", "Google Ads", "Meta Ads", "Perfil da Empresa no Google", "Automação comercial", "Inteligência comercial", "Marketing para revendas de GLP", "Marketing farmacêutico", "Marketing automotivo"],
+  brand: ["glp", "farma", "auto", "nexus", "vendimais", "creatto"].map(key => ({ "@id": `${SITE_URL}/#brand-${key}` })),
   areaServed: { "@type": "Country", name: "Brasil" },
   contactPoint: {
     "@type": "ContactPoint",
@@ -46,6 +48,14 @@ export const serviceSchema = (name: string, description: string, path: string, s
   name,
   description,
   serviceType: services.length ? services : name,
+  ...(services.length ? { hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name,
+    itemListElement: services.map(service => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service, provider: { "@id": `${SITE_URL}/#organization` } },
+    })),
+  } } : {}),
   areaServed: { "@type": "Country", name: "Brasil" },
   provider: { "@id": `${SITE_URL}/#organization` },
 });

@@ -23,6 +23,10 @@ const groups: { title: string; items: Item[] }[] = [
     { to: "/admin/partners/investimentos", label: "Investimentos", icon: Wallet },
   ] },
   { title: "Comunidades", items: [{ to: "/admin/comunidades", label: "Mercury GLP Brasil", icon: UsersRound }] },
+  { title: "Institucional", items: [
+    { to: "/admin/indicadores-institucionais", label: "Indicadores Institucionais", icon: BarChart3 },
+    { to: "/admin/iniciativas-institucionais", label: "Iniciativas Institucionais", icon: ClipboardCheck },
+  ] },
   { title: "Creatto — Loja", items: [
     { to: "/admin/loja", label: "Dashboard da loja", icon: BarChart3 },
     { to: "/admin/produtos", label: "Produtos", icon: Box },

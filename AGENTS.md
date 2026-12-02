@@ -11,3 +11,5 @@
 - Keep Vercel-specific crawler headers in the existing Vercel configuration only; Lovable hosting does not consume that configuration.
 - Product JSON-LD uses the currently displayed unit price and actual stock/made-to-order state; never emit speculative prices, reviews or inventory.
 - Responsive institutional segment images retain their approved originals and use local width variants declared in shared segment data so photo provenance and crop remain unchanged.
+- Institutional semantic content and entity IDs share a typed source with visible FAQs so structured answers never diverge from page content.
+- Institutional indicators and initiative stages use isolated RLS-protected tables with public published-only queries; immutable indicator audit snapshots survive deletion and future SSR can reuse the query boundary.

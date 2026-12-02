@@ -7,7 +7,7 @@ const HomeHero = () => (
   <section className="institutional-hero bg-institutional-black text-institutional-white">
     <div className="institutional-container">
       <p className="institutional-eyebrow text-institutional-yellow">MERCURY GESTORA</p>
-      <h1 className="institutional-display mt-5">Tecnologia e estratégia para empresas que querem <span className="text-institutional-yellow">crescer.</span></h1>
+      <h1 className="institutional-display mt-5">Mercury Gestora: marketing e tecnologia para empresas que querem <span className="text-institutional-yellow">crescer.</span></h1>
       <div className="mt-6 flex flex-col justify-between gap-6 xl:flex-row xl:items-center">
         <p className="max-w-2xl text-lg leading-8 text-institutional-white/80">Conectamos marketing, tecnologia e inteligência comercial para atrair clientes, aumentar vendas e construir negócios mais eficientes.</p>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">

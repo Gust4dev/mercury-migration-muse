@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { absoluteUrl, isPrivatePath, serializeJsonLd, SITE_URL } from "@/lib/seo";
+import { pageAbout, publicEntitySchemas } from "@/lib/semantic";
 
 interface SEOProps {
   title: string;
@@ -68,17 +69,18 @@ const SEO = ({
 
       {!hidden && <script type="application/ld+json">{serializeJsonLd({
         "@context": "https://schema.org",
-        "@type": "WebPage",
+        "@type": pathname === "/sobre" ? "AboutPage" : "WebPage",
         "@id": `${fullCanonical}#webpage`,
         url: fullCanonical,
         name: title,
         description,
         inLanguage: "pt-BR",
         isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#organization` },
+        about: pageAbout(pathname),
+        publisher: { "@id": `${SITE_URL}/#organization` },
       })}</script>}
 
-      {jsonLdArray.map((data, i) => (
+      {(!hidden ? [...publicEntitySchemas(pathname), ...jsonLdArray].filter((data, index, all) => !data["@id"] || all.findIndex(item => item["@id"] === data["@id"]) === index) : []).map((data, i) => (
         <script key={i} type="application/ld+json">
           {serializeJsonLd(data)}
         </script>

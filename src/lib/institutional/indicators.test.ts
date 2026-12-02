@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { formatIndicator, publicationError } from './indicators';
+import { initiativeIsAvailable } from './initiatives';
+
+const indicator = { published: true, description: 'Integrantes da comunidade, não clientes.', source: 'Administração', methodology: 'Declaração da administração', last_updated: '2026-12-02', pages: ['/segmentos/glp'] };
+describe('Indicadores institucionais: publicação', () => {
+  it.each(['description','source','methodology','last_updated'] as const)('exige %s antes da publicação', field => {
+    expect(publicationError({ ...indicator, [field]: '' })).not.toBeNull();
+  });
+  it('exige pelo menos uma página pública', () => expect(publicationError({ ...indicator, pages: [] })).not.toBeNull());
+  it('permite publicar um indicador com documentação completa', () => expect(publicationError(indicator)).toBeNull());
+  it('permite rascunhos ainda sem documentação', () => expect(publicationError({ published:false, description:'',source:'',methodology:'',last_updated:null,pages:[] })).toBeNull());
+  it('mantém o limite confirmado de integrantes como 400+', () => expect(formatIndicator(400,'','+')).toBe('400+'));
+  it('formata a cobertura confirmada como 92,6%', () => expect(formatIndicator(92.6,'','%')).toBe('92,6%'));
+  it('permite indicadores financeiros com prefixo R$', () => expect(formatIndicator(1234.5,'R$ ','')).toBe('R$ 1.234,5'));
+});
+describe('Iniciativas: disponibilidade real', () => {
+  it('classifica serviços operacionais como disponíveis', () => expect(initiativeIsAvailable('operational')).toBe(true));
+  it('classifica rede ativa e em expansão como disponível', () => expect(initiativeIsAvailable('expanding')).toBe(true));
+  it('não apresenta desenvolvimento como disponível', () => expect(initiativeIsAvailable('development')).toBe(false));
+  it('não apresenta planejamento como disponível', () => expect(initiativeIsAvailable('planning')).toBe(false));
+});

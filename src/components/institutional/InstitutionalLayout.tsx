@@ -1,9 +1,14 @@
 import { ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import InstitutionalIndicators from "./InstitutionalIndicators";
+import InstitutionalFaq from "./InstitutionalFaq";
 import InstitutionalNavbar from "./InstitutionalNavbar";
 import InstitutionalFooter from "./InstitutionalFooter";
 import "./institutional.css";
 
-const InstitutionalLayout = ({ children }: { children: ReactNode }) => (
+const InstitutionalLayout = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  return (
   <div className="institutional-site min-h-screen bg-institutional-white font-institutional text-institutional-black">
     <a
       href="#conteudo-institucional"
@@ -12,9 +17,10 @@ const InstitutionalLayout = ({ children }: { children: ReactNode }) => (
       Ir para o conteúdo
     </a>
     <InstitutionalNavbar />
-    <main id="conteudo-institucional">{children}</main>
+    <main id="conteudo-institucional">{children}<InstitutionalIndicators path={pathname} /><InstitutionalFaq /></main>
     <InstitutionalFooter />
   </div>
-);
+  );
+};
 
 export default InstitutionalLayout;

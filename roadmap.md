@@ -1,5 +1,14 @@
 # Roadmap
 
+## Autoridade institucional, SEO semântico, GEO e AEO
+- [ ] Integrar entidades relacionadas, conteúdo objetivo e perguntas frequentes às páginas existentes
+- [ ] Fortalecer Mercury GLP com iniciativas e indicadores confirmados, fontes e metodologia
+- [ ] Verificar metadados, acessibilidade, rastreadores e preservação dos fluxos existentes
+- [ ] Entregar relatório de alterações e pendências sem executar migração ou publicação
+- [ ] Criar armazenamento isolado e seguro de indicadores por segmento, publicação e histórico de alterações
+- [ ] Criar seção Indicadores Institucionais no painel e atualizar páginas públicas sem implantação
+- [ ] Criar controle administrativo das iniciativas GLP com os estágios confirmados e atualização pública sem implantação
+
 ## SEO avançado — dezembro de 2026
 - [x] Planejar renderização híbrida/pré-renderização antes de migrar; produção somente após aprovação
 - [x] Auditar HTML inicial, metadados, semântica, rastreamento e desempenho real

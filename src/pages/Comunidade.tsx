@@ -2,6 +2,7 @@ import { attributionFields } from "@/lib/attribution";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SEO from "@/components/SEO";
 import { breadcrumb } from "@/lib/seo";
+import InstitutionalIndicators from "@/components/institutional/InstitutionalIndicators";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -200,6 +201,8 @@ export default function Comunidade() {
 
         <p className="mt-8 text-center text-muted-foreground">Conecte-se gratuitamente com revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP.</p>
         <p className="mt-3 text-center text-sm text-primary">Comunidade exclusiva para profissionais do setor de revenda de gás.</p>
+        <p className="mt-4 text-center text-sm text-muted-foreground">Uma iniciativa da Mercury Gestora, conectada ao ecossistema <Link to="/segmentos/glp" className="underline underline-offset-4">Mercury GLP</Link> de marketing, tecnologia e desenvolvimento de revendas.</p>
+        <InstitutionalIndicators path="/comunidade" operational />
       </main>
       <footer className="py-6 text-center text-xs text-muted-foreground border-t border-border">Comunidade GLP Brasil — Uma iniciativa Mercury Gestora.</footer>
     </div>

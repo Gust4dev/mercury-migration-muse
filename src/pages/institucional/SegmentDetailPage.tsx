@@ -7,6 +7,7 @@ import InstitutionalLayout from "@/components/institutional/InstitutionalLayout"
 import PageHero from "@/components/institutional/PageHero";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
 import HomeCommunity from "@/components/institutional/HomeCommunity";
+import GlpEcosystem from "@/components/institutional/GlpEcosystem";
 import ClientGallery from "@/components/institutional/ClientGallery";
 import RealCases from "@/components/institutional/RealCases";
 import Reveal from "@/components/institutional/Reveal";
@@ -33,6 +34,7 @@ const SegmentDetailPage = () => {
         <div className="mt-12 grid gap-10 lg:grid-cols-3">{segment.approach.map((item, index) => <Reveal key={item.title}><article><p className="text-lg text-institutional-muted">0{index + 1}</p><h3 className="mt-4 text-3xl leading-tight">{item.title}</h3><p className="mt-5 text-lg leading-8 text-institutional-muted">{item.text}</p><ul className="mt-5 space-y-3 text-base text-institutional-black">{item.services.map((service) => <li key={service} className="flex items-start gap-3"><span className="mt-2.5 h-1 w-4 shrink-0 bg-institutional-yellow" />{service}</li>)}</ul></article></Reveal>)}</div>
         {segment.slug === "farma" && <p className="mt-10 max-w-4xl text-base leading-7 text-institutional-muted">A comunicação e as campanhas são planejadas respeitando as restrições legais e regulatórias aplicáveis à publicidade farmacêutica, incluindo as normas da Anvisa e as políticas dos canais utilizados. Não estimulamos a automedicação nem prometemos resultados terapêuticos.</p>}
       </div></section>
+      {segment.slug === "glp" && <GlpEcosystem />}
       <ClientGallery segment={segment.slug} />
       <RealCases segment={segment.slug} />
       {segment.slug === "glp" && <HomeCommunity />}
@@ -48,7 +50,7 @@ const SegmentDetailPage = () => {
   </>;
 };
 const SEGMENT_SEO: Record<string, { title: string; description: string }> = {
-  glp: { title: "Marketing para Revenda de Gás (GLP) | Mercury GLP", description: "Marketing digital, WhatsApp, tráfego pago e tecnologia para revendas de gás GLP venderem mais botijões, fidelizarem clientes e organizarem pedidos e entregas." },
+  glp: { title: "Mercury GLP | Marketing, Tecnologia e Comunidade para Revendas", description: "Ecossistema Mercury GLP para revendas de gás: Google e Meta Ads, presença local, automação com Nexus, comunidade nacional e soluções comerciais." },
   farma: { title: "Marketing para Farmácias e Drogarias | Mercury Farma", description: "Marketing digital, presença local no Google, atendimento por WhatsApp e inteligência comercial para farmácias e drogarias atraírem e fidelizarem clientes do bairro." },
   auto: { title: "Marketing para Oficinas e Autopeças | Mercury Auto", description: "Marketing digital, tráfego pago e atendimento por WhatsApp para oficinas mecânicas, autopeças e negócios automotivos converterem orçamentos em vendas." },
 };
