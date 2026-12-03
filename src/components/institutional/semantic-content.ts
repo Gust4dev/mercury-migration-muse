@@ -1,7 +1,7 @@
 export interface FaqEntry { question: string; answer: string }
 
 export const institutionalBrands = [
-  { key: 'glp', name: 'Mercury GLP', path: '/segmentos/glp', description: 'Vertical da Mercury Gestora especializada em marketing, tecnologia e desenvolvimento comercial para revendas de gás.' },
+  { key: 'glp', name: 'Mercury GLP', path: '/segmentos/glp', description: 'Marca e vertical da Mercury Gestora especializada em marketing, tecnologia e desenvolvimento comercial para revendas de gás, conectada à Comunidade Mercury GLP Brasil e à plataforma própria Mercury Nexus®.' },
   { key: 'farma', name: 'Mercury Farma', path: '/segmentos/farma', description: 'Vertical da Mercury Gestora dedicada a marketing, presença local e relacionamento para farmácias e drogarias.' },
   { key: 'auto', name: 'Mercury Auto', path: '/segmentos/auto', description: 'Vertical da Mercury Gestora para marketing e organização comercial de negócios automotivos.' },
   { key: 'nexus', name: 'Mercury Nexus®', path: '/tecnologia', description: 'Plataforma tecnológica proprietária da Mercury Gestora para atendimento, CRM, automação e inteligência comercial.' },

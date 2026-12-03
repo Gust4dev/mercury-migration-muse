@@ -18,7 +18,7 @@ const PageHero = ({ eyebrow, title, description, children, image, imageSrcSet, i
   <section className={`${light ? "bg-institutional-light text-institutional-black" : "bg-institutional-black text-institutional-white"} pb-16 pt-32 sm:pb-20 sm:pt-40`}>
     <div className={`institutional-container grid items-center gap-10 ${image ? "lg:grid-cols-2 lg:gap-16" : ""}`}>
       <div className={image ? "" : "max-w-4xl"}>
-        {logo && <img src={logo} alt="" className="mb-5 h-16 w-16 rounded-2xl object-cover" />}
+        {logo && <img src={logo} alt="" aria-hidden="true" className="mb-5 h-16 w-16 rounded-2xl object-cover" />}
         <p className={`institutional-eyebrow ${light ? "text-institutional-muted" : "text-institutional-yellow"}`}>{eyebrow}</p>
         <h1 className="institutional-display mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
         <p className={`mt-6 max-w-2xl text-lg leading-8 ${light ? "text-institutional-muted" : "text-institutional-white/80"}`}>{description}</p>

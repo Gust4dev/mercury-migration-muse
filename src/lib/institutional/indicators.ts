@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -21,4 +22,7 @@ export async function fetchPublicIndicators(path: string): Promise<Indicator[]> 
   const { data, error } = await supabase.from('institutional_indicators').select('*').eq('published', true).contains('pages', [path]).order('sort_order').order('name');
   if (error) throw error;
   return data ?? [];
+}
+export function usePublicIndicators(path: string, enabled = true) {
+  return useQuery({ queryKey: ['public-institutional-indicators', path], queryFn: () => fetchPublicIndicators(path), enabled, staleTime: 0, refetchOnWindowFocus: 'always' });
 }

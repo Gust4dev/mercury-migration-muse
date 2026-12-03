@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { serializeJsonLd } from '@/lib/seo';
-import { initiativeCatalog, initiativeIsAvailable, initiativeStatuses, usePublicInitiatives } from '@/lib/institutional/initiatives';
+import { initiativeIsAvailable, initiativeStatuses, usePublicInitiatives } from '@/lib/institutional/initiatives';
 export default function GlpEcosystem() {
   const { data = [] } = usePublicInitiatives('glp');
   if (!data.length) return null;
   return <section className="bg-institutional-white py-12 sm:py-16"><div className="institutional-container">
-    <Helmet><script type="application/ld+json">{serializeJsonLd(initiativeCatalog(data))}</script></Helmet>
     <p className="institutional-eyebrow text-institutional-muted">ECOSSISTEMA MERCURY GLP</p>
     <h2 className="institutional-title mt-4 max-w-4xl text-3xl sm:text-4xl">Comunidade, tecnologia própria e marketing especializado.</h2>
     <p className="mt-5 max-w-4xl text-lg leading-8 text-institutional-muted">Uma frente nacional da Mercury Gestora para o desenvolvimento de revendas de gás, conectando atuação comercial, soluções tecnológicas e conhecimento do mercado de GLP.</p>
+    <p className="mt-4 max-w-4xl text-base leading-7 text-institutional-muted">A atuação combina posicionamento digital, Google Ads, automação comercial e tecnologia para o mercado brasileiro de GLP. As frentes de capacitação, pesquisa e eventos seguem nos estágios informados abaixo.</p>
     {[true,false].map(available => {
       const group = data.filter(item => initiativeIsAvailable(item.status) === available);
       if (!group.length) return null;

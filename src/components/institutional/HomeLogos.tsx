@@ -35,6 +35,7 @@ const LogoRow = ({ hidden = false }: { hidden?: boolean }) => (
         <img
           src={client.logo}
           alt={hidden ? "" : client.name}
+          aria-hidden={hidden || undefined}
           loading="lazy"
           className="block h-full w-full object-cover object-center"
         />

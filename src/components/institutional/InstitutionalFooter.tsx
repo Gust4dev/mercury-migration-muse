@@ -48,7 +48,7 @@ const InstitutionalFooter = () => (
       <div className="grid gap-12 border-b border-institutional-white/10 pb-12 lg:grid-cols-[1.35fr_2.65fr] lg:gap-16">
         <div>
           <Link to="/" className="inline-flex items-center gap-3">
-            <img src={mercuryLogo} alt="" className="h-10 w-auto" />
+            <img src={mercuryLogo} alt="" aria-hidden="true" className="h-10 w-auto" />
             <span className="text-xl text-institutional-white">Mercury Gestora</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-6 text-institutional-white/55">

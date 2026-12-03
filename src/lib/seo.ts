@@ -8,6 +8,18 @@ export const isPrivatePath = (path: string) =>
 export const serializeJsonLd = (data: Record<string, unknown>) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
+/** One coherent, deduplicated entity graph per rendered public page. */
+export const jsonLdGraph = (entities: Record<string, unknown>[]) => ({
+  "@context": "https://schema.org",
+  "@graph": entities
+    .filter((entity, index, all) => !entity["@id"] || all.findIndex(item => item["@id"] === entity["@id"]) === index)
+    .map(entity => {
+      const node = { ...entity };
+      delete node["@context"];
+      return node;
+    }),
+});
+
 export const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -101,5 +113,6 @@ export const productSchema = (product: SeoProduct, price: number, images: string
 export const breadcrumb = (items: [string, string][]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
+  "@id": `${absoluteUrl(items.at(-1)?.[1] ?? "/")}#breadcrumb`,
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` })),
 });

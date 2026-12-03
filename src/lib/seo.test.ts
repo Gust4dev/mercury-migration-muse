@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { absoluteUrl, isPrivatePath, organization, productSchema, serializeJsonLd, serviceSchema } from "./seo";
+import { absoluteUrl, breadcrumb, isPrivatePath, jsonLdGraph, organization, productSchema, serializeJsonLd, serviceSchema } from "./seo";
 
 describe("SEO: regras de indexação", () => {
   it.each(["/admin", "/admin/produtos", "/api/seo/indexnow", "/loja/conta", "/loja/carrinho", "/loja/checkout", "/loja/pedido", "/r/campanha"])("não indexa %s", (path) => {
@@ -46,5 +46,13 @@ describe("SEO: dados factuais", () => {
     const data = { name: "</script><script>exemplo</script>" };
     expect(serializeJsonLd(data)).not.toContain("<");
     expect(JSON.parse(serializeJsonLd(data))).toEqual(data);
+  });
+  it("reúne entidades em um grafo único, sem IDs duplicados ou contextos repetidos", () => {
+    const crumbs = breadcrumb([["Início", "/"], ["Mercury GLP", "/segmentos/glp"]]);
+    const graph = jsonLdGraph([organization, organization, crumbs]);
+    expect(graph["@context"]).toBe("https://schema.org");
+    expect(graph["@graph"]).toHaveLength(2);
+    expect(graph["@graph"].every(entity => !entity["@context"])).toBe(true);
+    expect(crumbs["@id"]).toBe("https://mercurygestora.com.br/segmentos/glp#breadcrumb");
   });
 });

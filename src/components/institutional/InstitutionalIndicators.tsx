@@ -1,8 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { fetchPublicIndicators, formatIndicator, indicatorSegments } from '@/lib/institutional/indicators';
+import { formatIndicator, indicatorSegments, usePublicIndicators } from '@/lib/institutional/indicators';
 
 export default function InstitutionalIndicators({ path, operational = false }: { path: string; operational?: boolean }) {
-  const { data = [] } = useQuery({ queryKey: ['public-institutional-indicators', path], queryFn: () => fetchPublicIndicators(path), staleTime: 0, refetchOnWindowFocus: 'always' });
+  const { data = [] } = usePublicIndicators(path);
   if (!data.length) return null;
   return <section aria-label="Indicadores institucionais" className={operational ? 'py-10' : 'bg-institutional-light py-12 sm:py-16'}>
     <div className={operational ? 'container mx-auto px-4' : 'institutional-container'}>

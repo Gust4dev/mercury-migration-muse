@@ -25,6 +25,7 @@ describe('Iniciativas: disponibilidade real', () => {
     expect(catalog['@type']).toBe('ItemList');
     expect(catalog.itemListElement).toHaveLength(3);
     expect(catalog.itemListElement[0].item.name).toBe('Comunidade');
+    expect(catalog.itemListElement[0].item.isRelatedTo).toEqual({ '@id': 'https://mercurygestora.com.br/comunidade#community' });
     expect(catalog.itemListElement.map(entry => entry.item['@id'])).not.toContain('https://mercurygestora.com.br/segmentos/glp#initiative-4');
     expect(JSON.stringify(catalog)).not.toContain('"@type":"Offer"');
   });

@@ -1,5 +1,13 @@
 # Roadmap
 
+## Auditoria independente Bing — SEO semântico pontual
+- [x] Comparar JSON-LD atual da Home, Mercury GLP, Comunidade e Mercury Nexus no HTML inicial e após JavaScript
+- [x] Individualizar entidades e relações por página, preservando Mercury Gestora, estágios das iniciativas e indicadores dinâmicos
+- [x] Auditar imagens públicas e corrigir somente atributos ALT ausentes ou inadequados
+- [x] Validar Schema.org, conteúdo visível, testes e preservação do IndexNow sem alterar domínio, hospedagem ou integrações
+- [x] Entregar comparação anterior/posterior, testes e pendências externas
+- [ ] Revalidar as quatro páginas no Bing após publicação desta rodada — depende de implantação autorizada no domínio oficial
+
 ## Publicação autorizada e auditoria do domínio oficial
 - [x] Confirmar a versão das correções no domínio oficial, sem alterar hospedagem ou estrutura
 - [x] Auditar rastreadores, robots, sitemap, metadados, Schema.org e indicadores publicados

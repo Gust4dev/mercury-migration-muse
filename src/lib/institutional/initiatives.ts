@@ -12,6 +12,13 @@ export function usePublicInitiatives(segment: string, enabled = true) {
   } });
 }
 export const initiativeIsAvailable = (status: string) => status === 'operational' || status === 'expanding';
+const initiativeEntityIds: Record<string, string> = {
+  '/comunidade': `${absoluteUrl('/comunidade')}#community`,
+  '/tecnologia': `${absoluteUrl('/tecnologia')}#software`,
+  '/solucoes/gestao-de-trafego': `${absoluteUrl('/segmentos/glp')}#paid-traffic-service`,
+  '/solucoes/automacao': `${absoluteUrl('/segmentos/glp')}#automation-service`,
+  '/loja/segmento/revenda-de-gas': `${absoluteUrl('/loja/segmento/revenda-de-gas')}#products`,
+};
 export function initiativeCatalog(data: Initiative[]) {
   return {
     '@context': 'https://schema.org', '@type': 'ItemList',
@@ -24,6 +31,7 @@ export function initiativeCatalog(data: Initiative[]) {
         name: item.name,
         description: `${initiativeStatuses[item.status as keyof typeof initiativeStatuses] ?? 'Estágio não informado'}. ${item.description}`,
         ...(item.destination ? { url: absoluteUrl(item.destination) } : {}),
+        ...(initiativeEntityIds[item.destination ?? ''] ? { isRelatedTo: { '@id': initiativeEntityIds[item.destination ?? ''] } } : {}),
       },
     })),
   };

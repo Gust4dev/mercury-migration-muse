@@ -76,7 +76,7 @@ const InstitutionalNavbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-institutional-white/10 bg-institutional-black/[0.97] text-institutional-white">
       <div className="institutional-container flex h-[76px] items-center justify-between gap-5">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Mercury Gestora — Início">
-          <img src={mercuryLogo} alt="" className="h-11 w-auto" />
+          <img src={mercuryLogo} alt="" aria-hidden="true" className="h-11 w-auto" />
           <span className="text-xl text-institutional-white">Mercury Gestora</span>
         </Link>
 

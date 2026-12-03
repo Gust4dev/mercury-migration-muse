@@ -1,7 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import { absoluteUrl, isPrivatePath, serializeJsonLd, SITE_URL } from "@/lib/seo";
-import { pageAbout, publicEntitySchemas } from "@/lib/semantic";
+import { absoluteUrl, isPrivatePath, jsonLdGraph, serializeJsonLd, SITE_URL } from "@/lib/seo";
+import { communityIndicatorsDataset, communityIndicatorsId, glpInitiativesId, pageAbout, pageMainEntity, pageMentions, publicEntitySchemas } from "@/lib/semantic";
+import { usePublicIndicators } from "@/lib/institutional/indicators";
+import { initiativeCatalog, usePublicInitiatives } from "@/lib/institutional/initiatives";
 
 interface SEOProps {
   title: string;
@@ -32,11 +34,44 @@ const SEO = ({
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
+  const hasIndicatorPage = ['/', '/segmentos/glp', '/comunidade'].includes(pathname);
+  const { data: indicators = [] } = usePublicIndicators(pathname, !hidden && hasIndicatorPage);
+  const { data: initiatives = [] } = usePublicInitiatives('glp', !hidden && pathname === '/segmentos/glp');
+
   const jsonLdArray = jsonLd
     ? Array.isArray(jsonLd)
       ? jsonLd
       : [jsonLd]
     : [];
+  const indicatorDataset = hasIndicatorPage ? communityIndicatorsDataset(indicators) : null;
+  const mentions = pageMentions(pathname);
+  if (indicatorDataset) mentions.push({ '@id': communityIndicatorsId });
+  if (initiatives.length && pathname === '/segmentos/glp' && !mentions.some(item => item['@id'] === glpInitiativesId)) {
+    mentions.push({ '@id': glpInitiativesId });
+  }
+
+  const webPage: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": pathname === "/sobre" ? "AboutPage" : "WebPage",
+    "@id": `${fullCanonical}#webpage`,
+    url: fullCanonical,
+    name: title,
+    description,
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: pageAbout(pathname),
+    mainEntity: pageMainEntity(pathname),
+    ...(mentions.length ? { mentions } : {}),
+    ...(jsonLdArray.some(item => item["@type"] === "BreadcrumbList") ? { breadcrumb: { "@id": `${fullCanonical}#breadcrumb` } } : {}),
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+  const graph = jsonLdGraph([
+    webPage,
+    ...publicEntitySchemas(pathname),
+    ...jsonLdArray,
+    ...(indicatorDataset ? [indicatorDataset] : []),
+    ...(initiatives.length && pathname === '/segmentos/glp' ? [initiativeCatalog(initiatives)] : []),
+  ]);
 
   return (
     <Helmet>
@@ -67,24 +102,7 @@ const SEO = ({
       <meta name="twitter:description" content={description} />
       {image && <meta name="twitter:image" content={image} />}
 
-      {!hidden && <script type="application/ld+json">{serializeJsonLd({
-        "@context": "https://schema.org",
-        "@type": pathname === "/sobre" ? "AboutPage" : "WebPage",
-        "@id": `${fullCanonical}#webpage`,
-        url: fullCanonical,
-        name: title,
-        description,
-        inLanguage: "pt-BR",
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: pageAbout(pathname),
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      })}</script>}
-
-      {(!hidden ? [...publicEntitySchemas(pathname), ...jsonLdArray].filter((data, index, all) => !data["@id"] || all.findIndex(item => item["@id"] === data["@id"]) === index) : []).map((data, i) => (
-        <script key={i} type="application/ld+json">
-          {serializeJsonLd(data)}
-        </script>
-      ))}
+      {!hidden && <script type="application/ld+json">{serializeJsonLd(graph)}</script>}
     </Helmet>
   );
 };
