@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatIndicator, publicationError } from './indicators';
-import { initiativeIsAvailable } from './initiatives';
+import { initiativeCatalog, initiativeIsAvailable, type Initiative } from './initiatives';
 
 const indicator = { published: true, description: 'Integrantes da comunidade, não clientes.', source: 'Administração', methodology: 'Declaração da administração', last_updated: '2026-12-02', pages: ['/segmentos/glp'] };
 describe('Indicadores institucionais: publicação', () => {
@@ -19,4 +19,10 @@ describe('Iniciativas: disponibilidade real', () => {
   it('classifica rede ativa e em expansão como disponível', () => expect(initiativeIsAvailable('expanding')).toBe(true));
   it('não apresenta desenvolvimento como disponível', () => expect(initiativeIsAvailable('development')).toBe(false));
   it('não apresenta planejamento como disponível', () => expect(initiativeIsAvailable('planning')).toBe(false));
+  it('exclui iniciativas futuras e rascunhos do catálogo estruturado de ofertas', () => {
+    const base: Initiative = { id:'1',name:'Comunidade',description:'Comunidade nacional',status:'operational',published:true,segment:'glp',sort_order:1,destination:'/comunidade',updated_at:'2026-12-02T00:00:00Z' };
+    const catalog = initiativeCatalog([base,{ ...base,id:'2',status:'development' },{ ...base,id:'3',status:'planning' },{ ...base,id:'4',published:false }]);
+    expect(catalog.itemListElement).toHaveLength(1);
+    expect(catalog.itemListElement[0].itemOffered.name).toBe('Comunidade');
+  });
 });

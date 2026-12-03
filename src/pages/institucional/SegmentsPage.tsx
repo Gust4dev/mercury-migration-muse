@@ -19,7 +19,7 @@ const SegmentsPage = () => (
     <InstitutionalLayout>
       <PageHero
         eyebrow="ESPECIALIZAÇÃO DE MERCADO"
-        title="Cada mercado tem seus desafios. Nós entendemos os seus."
+        title="Mercury GLP, Farma e Auto: especialização por mercado."
         description="Desenvolvemos estratégias e soluções considerando a realidade de cada segmento, seus consumidores, suas operações e suas oportunidades de crescimento."
       />
       <section className="bg-institutional-light py-16 sm:py-24">

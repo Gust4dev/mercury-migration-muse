@@ -19,7 +19,7 @@ const SolutionsPage = () => (
     <InstitutionalLayout>
       <PageHero
         eyebrow="NOSSAS SOLUÇÕES"
-        title="Da conquista do cliente à próxima venda."
+        title="Soluções de marketing, tecnologia e inteligência comercial."
         description="Estratégia, tecnologia e execução comercial conectadas para ajudar sua empresa a conquistar clientes, melhorar o atendimento e operar com mais eficiência."
       >
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", "Página de soluções")} className="institutional-button bg-institutional-yellow text-institutional-black">
