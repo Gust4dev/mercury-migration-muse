@@ -1,5 +1,12 @@
 # Roadmap
 
+## Publicação autorizada e auditoria do domínio oficial
+- [x] Confirmar a versão das correções no domínio oficial, sem alterar hospedagem ou estrutura
+- [x] Auditar rastreadores, robots, sitemap, metadados, Schema.org e indicadores publicados
+- [x] Verificar loja, autenticação, checkout com produto e painel autenticado no domínio oficial sem gerar cobrança
+- [x] Entregar resultados e instruções das pendências externas
+- [ ] Harmonizar robots de apex/www no Cloudflare — depende de configuração externa; www já inclui regras locais, apex serve apenas regras gerenciadas
+
 ## Correções autorizadas da auditoria final
 - [x] Unificar Organization, retirar promessa de workshops atuais e separar iniciativas de ofertas comerciais
 - [x] Verificar canônicas apex e registrar redirecionamento externo conflitante sem criar ciclo de redirecionamento
@@ -23,7 +30,8 @@
 - [x] Verificar páginas no navegador e executar testes direcionados
 - [x] Entregar relatório técnico com limitações e configurações externas
 - [ ] Protótipo híbrido em Vercel Preview e HTTP 404 real — aguarda aprovação da proposta e acesso à implantação
-- [ ] Implantação de produção e alinhamento apex/www — somente após aprovação do usuário
+- [x] Confirmar melhorias já disponíveis no domínio oficial após autorização de publicação, sem acionar nova hospedagem
+- [ ] Alinhamento apex/www — autorizado, depende de configuração externa e teste para evitar ciclo
 - [ ] Core Web Vitals e Search Console no domínio principal — aguardam dados/acesso externos
 
 ## Reformulação institucional
