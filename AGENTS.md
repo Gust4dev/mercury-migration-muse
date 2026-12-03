@@ -15,3 +15,5 @@
 - Institutional indicators and initiative stages use isolated RLS-protected tables with public published-only queries; immutable indicator audit snapshots survive deletion and future SSR can reuse the query boundary.
 - Static Organization JSON-LD must match the shared SEO entity and be Helmet-managed so public routes replace it and private routes remove it; regression tests prevent conflicting duplicate entities.
 - Published institutional initiatives use ItemList with their actual stages, not automatic Service offers; an active partnership does not establish commercial availability.
+- IndexNow uses a public validation key, an admin-readable event queue and server-side canonical URL allowlisting; public wake calls can drain only database-created events, never supply URLs.
+- Static IndexNow changes are reconciled from the production content manifest after a signed Vercel production deployment webhook; builds and previews must not notify search engines about unpublished content.

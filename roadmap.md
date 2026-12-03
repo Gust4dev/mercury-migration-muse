@@ -64,3 +64,13 @@
 - [ ] Fase 5: Loggi — aguarda credenciais e documentação de homologação da Loggi
 - [ ] Tema claro/escuro na loja, carrinho, checkout e área do cliente
 - [ ] Histórico de atividades e relatórios consolidados
+
+## IndexNow
+- [x] Criar chave pública, fila de alterações e envio protegido com histórico
+- [x] Implementar eventos de indicadores, iniciativas e catálogo, além de manifesto e callback assinado de publicações
+- [x] Criar SEO e Indexação e validar painel autenticado, rascunhos sem envios, rejeição de páginas privadas e fila/registro de bloqueio
+- [x] Entregar relatório técnico com validações e limites reais
+- [ ] Publicar chave, manifesto e callback no domínio oficial — depende de implantação na Vercel atual
+- [ ] Validar chave sem redirecionamento no domínio canônico — depende de alinhar apex/www externamente
+- [ ] Ativar webhook de publicações — plano Vercel desconhecido, acesso externo e VERCEL_WEBHOOK_SECRET pendentes; nenhum upgrade autorizado
+- [ ] Confirmar recebimento de lote real pela API — depende da chave publicada/validada; teste atual foi bloqueado antes do envio

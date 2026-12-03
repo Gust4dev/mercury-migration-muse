@@ -24,6 +24,7 @@ const groups: { title: string; items: Item[] }[] = [
   ] },
   { title: "Comunidades", items: [{ to: "/admin/comunidades", label: "Mercury GLP Brasil", icon: UsersRound }] },
   { title: "Institucional", items: [
+    { to: "/admin/seo-indexacao", label: "SEO e Indexação", icon: Monitor },
     { to: "/admin/indicadores-institucionais", label: "Indicadores Institucionais", icon: BarChart3 },
     { to: "/admin/iniciativas-institucionais", label: "Iniciativas Institucionais", icon: ClipboardCheck },
   ] },

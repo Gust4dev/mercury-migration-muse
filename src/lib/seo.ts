@@ -3,7 +3,7 @@ export const SITE_URL = "https://mercurygestora.com.br";
 export const absoluteUrl = (path: string) => new URL(path, `${SITE_URL}/`).href;
 
 export const isPrivatePath = (path: string) =>
-  /^\/(admin(?:\/|$)|r(?:\/|$)|loja\/(?:conta|carrinho|checkout|pedido)(?:\/|$))/.test(path);
+  /^\/(admin(?:\/|$)|api\/seo\/indexnow(?:\/|$)|r(?:\/|$)|loja\/(?:conta|carrinho|checkout|pedido)(?:\/|$))/.test(path);
 
 export const serializeJsonLd = (data: Record<string, unknown>) =>
   JSON.stringify(data).replace(/</g, "\\u003c");

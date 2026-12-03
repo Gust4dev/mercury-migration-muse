@@ -42,6 +42,7 @@ import AdminConfiguracoes from "./pages/admin/AdminConfiguracoes.tsx";
 import AdminGeral from "./pages/admin/AdminGeral.tsx";
 import IndicadoresInstitucionais from "./pages/admin/IndicadoresInstitucionais.tsx";
 import IniciativasInstitucionais from "./pages/admin/IniciativasInstitucionais.tsx";
+import SeoIndexacao from "./pages/admin/SeoIndexacao.tsx";
 import PartnersDashboard from "./pages/admin/partners/PartnersDashboard.tsx";
 import Embaixadores from "./pages/admin/partners/Embaixadores.tsx";
 import Campanhas from "./pages/admin/partners/Campanhas.tsx";
@@ -122,6 +123,7 @@ const App = () => (
               <Route path="comunidades" element={<Comunidades />} />
               <Route path="indicadores-institucionais" element={<IndicadoresInstitucionais />} />
               <Route path="iniciativas-institucionais" element={<IniciativasInstitucionais />} />
+              <Route path="seo-indexacao" element={<SeoIndexacao />} />
               <Route path="produtos" element={<AdminProdutos />} />
               <Route path="categorias" element={<AdminTaxonomy table="categories" title="Categorias" />} />
               <Route path="segmentos" element={<AdminTaxonomy table="segments" title="Segmentos" />} />

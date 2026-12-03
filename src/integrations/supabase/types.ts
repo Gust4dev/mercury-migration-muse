@@ -495,6 +495,108 @@ export type Database = {
         }
         Relationships: []
       }
+      indexnow_history: {
+        Row: {
+          api_status: number | null
+          created_at: string
+          id: string
+          reason: string
+          response: string | null
+          state: string
+          urls: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          api_status?: number | null
+          created_at?: string
+          id?: string
+          reason: string
+          response?: string | null
+          state: string
+          urls: NonNullable<Json>
+        }
+        Update: {
+          api_status?: number | null
+          created_at?: string
+          id?: string
+          reason?: string
+          response?: string | null
+          state?: string
+          urls?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      indexnow_queue: {
+        Row: {
+          attempts: number
+          content_hash: string | null
+          last_error: string | null
+          next_attempt_at: string
+          reason: string
+          revision: number
+          sent_revision: number
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          content_hash?: string | null
+          last_error?: string | null
+          next_attempt_at?: string
+          reason: string
+          revision?: number
+          sent_revision?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          attempts?: number
+          content_hash?: string | null
+          last_error?: string | null
+          next_attempt_at?: string
+          reason?: string
+          revision?: number
+          sent_revision?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      indexnow_state: {
+        Row: {
+          checked_at: string | null
+          deferred_until: string | null
+          id: number
+          last_error: string | null
+          last_manifest_hash: string | null
+          locked_until: string | null
+          next_allowed_at: string | null
+          verification: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          deferred_until?: string | null
+          id: number
+          last_error?: string | null
+          last_manifest_hash?: string | null
+          locked_until?: string | null
+          next_allowed_at?: string | null
+          verification?: string
+        }
+        Update: {
+          checked_at?: string | null
+          deferred_until?: string | null
+          id?: number
+          last_error?: string | null
+          last_manifest_hash?: string | null
+          locked_until?: string | null
+          next_allowed_at?: string | null
+          verification?: string
+        }
+        Relationships: []
+      }
       institutional_indicator_history: {
         Row: {
           action: string
@@ -2075,6 +2177,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      indexnow_claim: { Args: Record<PropertyKey, never>; Returns: boolean }
+      indexnow_defer: { Args: Record<PropertyKey, never>; Returns: number }
+      indexnow_enqueue: {
+        Args: { _hash?: string; _reason: string; _url: string }
+        Returns: undefined
+      }
+      indexnow_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      indexnow_wake: { Args: Record<PropertyKey, never>; Returns: undefined }
       move_to_dlq: {
         Args: {
           dlq_name: string

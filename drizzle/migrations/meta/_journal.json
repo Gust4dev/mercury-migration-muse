@@ -50,6 +50,27 @@
       "when": 1796255460341,
       "tag": "0006_institutional_initiatives",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796259625304,
+      "tag": "0007_indexnow_event_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796259883466,
+      "tag": "0008_indexnow_deferred_dispatch_stats",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796259910340,
+      "tag": "0009_indexnow_coalesced_revision_safety",
+      "breakpoints": true
     }
   ]
 }

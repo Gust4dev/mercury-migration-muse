@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { absoluteUrl, isPrivatePath, organization, productSchema, serializeJsonLd, serviceSchema } from "./seo";
 
 describe("SEO: regras de indexação", () => {
-  it.each(["/admin", "/admin/produtos", "/loja/conta", "/loja/carrinho", "/loja/checkout", "/loja/pedido", "/r/campanha"])("não indexa %s", (path) => {
+  it.each(["/admin", "/admin/produtos", "/api/seo/indexnow", "/loja/conta", "/loja/carrinho", "/loja/checkout", "/loja/pedido", "/r/campanha"])("não indexa %s", (path) => {
     expect(isPrivatePath(path)).toBe(true);
   });
   it.each(["/", "/segmentos/glp", "/segmentos/farma", "/segmentos/auto", "/solucoes/automacao", "/loja", "/loja/produto/placa", "/comunidade", "/tecnologia"])("mantém %s público", (path) => {

@@ -1,6 +1,7 @@
 {
   "framework": "vite",
   "headers": [
+    { "source": "/api/seo/indexnow", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/r/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
@@ -10,6 +11,10 @@
     { "source": "/vendi-mais", "destination": "/vendimais", "permanent": true }
   ],
   "rewrites": [
+    {
+      "source": "/api/seo/indexnow",
+      "destination": "https://xklhoycbmzighqdogcjr.supabase.co/functions/v1/indexnow"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
