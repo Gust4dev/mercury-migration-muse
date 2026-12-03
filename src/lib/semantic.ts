@@ -4,15 +4,17 @@ import { institutionalBrands, routeFaqs } from '@/components/institutional/seman
 export const brandId = (key: string) => `${absoluteUrl('/')}#brand-${key}`;
 export function publicEntitySchemas(path: string): Record<string, unknown>[] {
   const allBrands = ['/', '/sobre', '/segmentos'].includes(path);
-  const brands = institutionalBrands.filter(brand => allBrands || brand.path === path);
+  const usesNexus = ['/tecnologia', '/segmentos/glp', '/solucoes/automacao'].includes(path);
+  const brands = institutionalBrands.filter(brand => allBrands || brand.path === path || (usesNexus && brand.key === 'nexus'));
   const schemas: Record<string, unknown>[] = [organization, website, ...brands.map(brand => ({
     '@context': 'https://schema.org', '@type': 'Brand', '@id': brandId(brand.key),
     name: brand.name, description: brand.description, url: absoluteUrl(brand.path),
   }))];
-  if (path === '/tecnologia') schemas.push({
+  if (usesNexus) schemas.push({
     '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-    '@id': `${absoluteUrl(path)}#software`, name: 'Mercury Nexus®',
-    url: absoluteUrl(path), applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+    '@id': `${absoluteUrl('/tecnologia')}#software`, name: 'Mercury Nexus®',
+    url: absoluteUrl('/tecnologia'), applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+    about: { '@id': brandId('nexus') },
     description: 'Plataforma proprietária de atendimento, CRM, automação comercial, remarketing e análise de dados.',
     creator: { '@id': organization['@id'] }, publisher: { '@id': organization['@id'] },
     featureList: ['Atendimento inteligente', 'CRM integrado', 'Remarketing', 'Automação comercial', 'Análise de dados', 'Integrações'],

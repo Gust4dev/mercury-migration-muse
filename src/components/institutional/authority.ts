@@ -19,7 +19,7 @@ export const communityBenefits = [
   "Conhecimento de mercado",
   "Estratégias comerciais",
   "Conteúdos especializados",
-  "Workshops e aprendizado",
+  "Aprendizado entre profissionais",
   "Conexões empresariais",
 ];
 

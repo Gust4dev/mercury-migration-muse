@@ -13,3 +13,5 @@
 - Responsive institutional segment images retain their approved originals and use local width variants declared in shared segment data so photo provenance and crop remain unchanged.
 - Institutional semantic content and entity IDs share a typed source with visible FAQs so structured answers never diverge from page content.
 - Institutional indicators and initiative stages use isolated RLS-protected tables with public published-only queries; immutable indicator audit snapshots survive deletion and future SSR can reuse the query boundary.
+- Static Organization JSON-LD must match the shared SEO entity and be Helmet-managed so public routes replace it and private routes remove it; regression tests prevent conflicting duplicate entities.
+- Published institutional initiatives use ItemList with their actual stages, not automatic Service offers; an active partnership does not establish commercial availability.

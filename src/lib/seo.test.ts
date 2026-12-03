@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { absoluteUrl, isPrivatePath, productSchema, serializeJsonLd, serviceSchema } from "./seo";
+import { readFileSync } from "node:fs";
+import { absoluteUrl, isPrivatePath, organization, productSchema, serializeJsonLd, serviceSchema } from "./seo";
 
 describe("SEO: regras de indexação", () => {
   it.each(["/admin", "/admin/produtos", "/loja/conta", "/loja/carrinho", "/loja/checkout", "/loja/pedido", "/r/campanha"])("não indexa %s", (path) => {
@@ -15,6 +16,12 @@ describe("SEO: regras de indexação", () => {
 });
 
 describe("SEO: dados factuais", () => {
+  it('mantém uma definição institucional consistente no HTML inicial', () => {
+    const html = readFileSync('index.html', 'utf8');
+    const entities = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const organizations = entities.filter(entity => entity['@type'] === 'Organization');
+    expect(organizations).toEqual([organization]);
+  });
   const product = { id: "p1", name: "Placa NFC", slug: "placa-nfc", stock: 0, made_to_order: false };
   it("não declara estoque inexistente", () => {
     expect(productSchema(product, 59.9, []).offers.availability).toBe("https://schema.org/OutOfStock");

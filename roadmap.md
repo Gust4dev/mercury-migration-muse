@@ -1,5 +1,11 @@
 # Roadmap
 
+## Correções autorizadas da auditoria final
+- [x] Unificar Organization, retirar promessa de workshops atuais e separar iniciativas de ofertas comerciais
+- [x] Verificar canônicas apex e registrar redirecionamento externo conflitante sem criar ciclo de redirecionamento
+- [x] Validar alterações e registrar limitações de HTTP 404, renderização e verificações externas
+- [ ] Remover redirecionamento externo apex → www — depende da configuração do domínio/hospedagem e aprovação da implantação
+
 ## Autoridade institucional, SEO semântico, GEO e AEO
 - [x] Integrar entidades relacionadas, conteúdo objetivo e perguntas frequentes às páginas existentes
 - [x] Fortalecer Mercury GLP com iniciativas e indicadores confirmados, fontes e metodologia

@@ -47,6 +47,12 @@ export const serviceSchema = (name: string, description: string, path: string, s
   url: absoluteUrl(path),
   name,
   description,
+  ...(/^\/segmentos\/(glp|farma|auto)$/.test(path) ? {
+    brand: { '@id': `${SITE_URL}/#brand-${path.split('/').at(-1)}` },
+  } : path === '/tecnologia' ? { brand: { '@id': `${SITE_URL}/#brand-nexus` } } : {}),
+  ...(['/segmentos/glp', '/tecnologia', '/solucoes/automacao'].includes(path) ? {
+    subjectOf: { '@id': `${absoluteUrl('/tecnologia')}#software` },
+  } : {}),
   serviceType: services.length ? services : name,
   ...(services.length ? { hasOfferCatalog: {
     "@type": "OfferCatalog",
