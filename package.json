@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prebuild": "node scripts/indexnow-manifest.mjs",
-    "postbuild": "node scripts/canonical-html.mjs"
+    "postbuild": "node scripts/canonical-html.mjs && node scripts/prerender-glp.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

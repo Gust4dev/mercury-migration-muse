@@ -4,12 +4,13 @@ import type { Tables } from '@/integrations/supabase/types';
 import { absoluteUrl } from '@/lib/seo';
 export type Initiative = Tables<'institutional_initiatives'>;
 export const initiativeStatuses = { operational: 'Disponível e operacional', expanding: 'Ativa e em expansão', development: 'Em desenvolvimento', planning: 'Em planejamento' };
+export async function fetchPublicInitiatives(segment: string): Promise<Initiative[]> {
+  const { data, error } = await supabase.from('institutional_initiatives').select('*').eq('published',true).eq('segment', segment).order('sort_order');
+  if (error) throw error;
+  return data ?? [];
+}
 export function usePublicInitiatives(segment: string, enabled = true) {
-  return useQuery({ queryKey: ['public-institutional-initiatives', segment], enabled, staleTime: 0, refetchOnWindowFocus: 'always', queryFn: async () => {
-    const { data, error } = await supabase.from('institutional_initiatives').select('*').eq('published',true).eq('segment', segment).order('sort_order');
-    if (error) throw error;
-    return data ?? [];
-  } });
+  return useQuery({ queryKey: ['public-institutional-initiatives', segment], enabled, staleTime: 0, refetchOnWindowFocus: 'always', queryFn: () => fetchPublicInitiatives(segment) });
 }
 export const initiativeIsAvailable = (status: string) => status === 'operational' || status === 'expanding';
 const initiativeEntityIds: Record<string, string> = {

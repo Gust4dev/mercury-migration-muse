@@ -1,10 +1,10 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { HydrationBoundary, QueryClient, QueryClientProvider, type DehydratedState } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { isPrivatePath } from "@/lib/seo";
 import { CartProvider } from "@/lib/loja/cart";
@@ -54,6 +54,27 @@ import RedirectLink from "./pages/RedirectLink.tsx";
 
 const queryClient = new QueryClient();
 
+interface AppProps {
+  dehydratedState?: DehydratedState;
+}
+
+interface AppProvidersProps extends AppProps {
+  children: ReactNode;
+  queryClient?: QueryClient;
+}
+
+export const AppProviders = ({ children, dehydratedState, queryClient: providedClient }: AppProvidersProps) => (
+  <QueryClientProvider client={providedClient ?? queryClient}>
+    <HydrationBoundary state={dehydratedState}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        {children}
+      </TooltipProvider>
+    </HydrationBoundary>
+  </QueryClientProvider>
+);
+
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -68,16 +89,12 @@ const PrivatePageRobots = () => {
   </Helmet> : null;
 };
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <PrivatePageRobots />
-        <CartProvider>
-          <Routes>
+export const AppNavigation = () => (
+  <>
+    <ScrollToTop />
+    <PrivatePageRobots />
+    <CartProvider>
+      <Routes>
             <Route path="/" element={<Index />} />
 
             {/* Institucional */}
@@ -134,12 +151,18 @@ const App = () => (
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
-          </Routes>
-        </CartProvider>
-      </BrowserRouter>
-      <Analytics />
-    </TooltipProvider>
-  </QueryClientProvider>
+      </Routes>
+    </CartProvider>
+  </>
+);
+
+const App = ({ dehydratedState }: AppProps) => (
+  <AppProviders dehydratedState={dehydratedState}>
+    <BrowserRouter>
+      <AppNavigation />
+    </BrowserRouter>
+    <Analytics />
+  </AppProviders>
 );
 
 export default App;

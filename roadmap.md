@@ -1,5 +1,14 @@
 # Roadmap
 
+## Prova de conceito autorizada — pré-renderização Mercury GLP
+- [x] Criar entrada de servidor e hidratação exclusiva de `/segmentos/glp`, preservando `createRoot` nas demais rotas
+- [x] Pré-carregar somente indicadores e iniciativas públicas, serializar o estado com segurança e falhar o build se os dados essenciais faltarem
+- [x] Gerar HTML inicial completo com metadados, conteúdo, FAQ, links, imagens, breadcrumbs e dados estruturados sem duplicações
+- [x] Testar HTML sem JavaScript, hidratação, desktop/mobile, navegação, botões, UTM, atribuição, Pixel e regressões operacionais sem eventos reais
+- [x] Comparar HTML, TTFB, CLS, requisições e build; registrar evidências, rollback e viabilidade de expansão
+- [ ] Medir LCP de forma confiável — PerformanceObserver não retornou LCP na nova versão e Lighthouse falhou com NO_FCP no sandbox; requer Preview real ou PageSpeed após deploy
+- [ ] Preview Vercel e branch separada — sem token/CLI da Vercel e sem permissão para trocar branch neste ambiente; não publicar em produção
+
 ## Auditoria independente Bing — SEO semântico pontual
 - [x] Comparar JSON-LD atual da Home, Mercury GLP, Comunidade e Mercury Nexus no HTML inicial e após JavaScript
 - [x] Individualizar entidades e relações por página, preservando Mercury Gestora, estágios das iniciativas e indicadores dinâmicos
@@ -37,7 +46,7 @@
 - [x] Revisar imagens, links internos, sitemap e respostas de páginas inexistentes
 - [x] Verificar páginas no navegador e executar testes direcionados
 - [x] Entregar relatório técnico com limitações e configurações externas
-- [ ] Protótipo híbrido em Vercel Preview e HTTP 404 real — aguarda aprovação da proposta e acesso à implantação
+- [ ] Protótipo GLP em Vercel Preview e HTTP 404 real — PoC local concluída; Preview e 404 global aguardam acesso e autorizações específicas
 - [x] Confirmar melhorias já disponíveis no domínio oficial após autorização de publicação, sem acionar nova hospedagem
 - [ ] Alinhamento apex/www — autorizado, depende de configuração externa e teste para evitar ciclo
 - [ ] Core Web Vitals e Search Console no domínio principal — aguardam dados/acesso externos
