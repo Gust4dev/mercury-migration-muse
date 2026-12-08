@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prebuild": "node scripts/indexnow-manifest.mjs"
+    "prebuild": "node scripts/indexnow-manifest.mjs",
+    "postbuild": "node scripts/canonical-html.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
