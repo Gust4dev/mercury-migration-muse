@@ -9,7 +9,7 @@ export default function InstitutionalFaq() {
       <h2 id="institutional-faq-title" className="institutional-title text-3xl sm:text-4xl">Perguntas frequentes</h2>
       <div className="mt-8 max-w-5xl border-t border-institutional-line">
         {entries.map(entry => <details key={entry.question} className="border-b border-institutional-line py-5">
-          <summary className="cursor-pointer text-lg leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-institutional-yellow">{entry.question}</summary>
+          <summary className="cursor-pointer text-lg leading-7 focus-visible:outline focus-visible:outline-2 focus-visible:outline-institutional-yellow"><h3 className="inline text-lg font-normal">{entry.question}</h3></summary>
           <p className="mt-4 max-w-4xl text-base leading-7 text-institutional-muted">{entry.answer}</p>
         </details>)}
       </div>

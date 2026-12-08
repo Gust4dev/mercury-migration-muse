@@ -2,6 +2,7 @@ import { breadcrumb, serviceSchema } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
+import GlpSegmentPage from "./GlpSegmentPage";
 import SEO from "@/components/SEO";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import PageHero from "@/components/institutional/PageHero";
@@ -18,6 +19,7 @@ const SegmentDetailPage = () => {
   const { slug } = useParams();
   const segment = getSegment(slug);
   if (!segment) return <NotFound />;
+  if (segment.slug === "glp") return <GlpSegmentPage />;
   return <>
     <SEO title={SEGMENT_SEO[segment.slug]?.title ?? `${segment.name} | Mercury Gestora`} description={SEGMENT_SEO[segment.slug]?.description ?? segment.description} jsonLd={[breadcrumb([["Início", "/"], ["Segmentos", "/segmentos"], [segment.name, `/segmentos/${segment.slug}`]]), serviceSchema(segment.name, segment.description, `/segmentos/${segment.slug}`, segment.solutions)]} canonical={`/segmentos/${segment.slug}`} keywords={`${segment.name}, ${segment.audiences.join(", ")}, marketing, tecnologia, inteligência comercial`} />
     <InstitutionalLayout>

@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import { clientRecords } from "./authority";
 import SectionHeading from "./SectionHeading";
 
-const ClientGallery = ({ segment }: { segment: string }) => {
+const ClientGallery = ({ segment, title = "Empresas que confiam no nosso trabalho." }: { segment: string; title?: string }) => {
   const clients = clientRecords.filter((client) => client.segment === segment && client.photos.length > 0);
   if (!clients.length) return null;
   return <section className="bg-institutional-white py-16 sm:py-20"><div className="institutional-container">
-    <SectionHeading eyebrow="NOSSA EXPERIÊNCIA NO MERCADO" title="Empresas que confiam no nosso trabalho." description="Conheça algumas das empresas que fazem parte da nossa trajetória e utilizam nossas soluções de marketing, tecnologia e inteligência comercial." />
+    <SectionHeading eyebrow="NOSSA EXPERIÊNCIA NO MERCADO" title={title} description="Conheça algumas das empresas que fazem parte da nossa trajetória e utilizam nossas soluções de marketing, tecnologia e inteligência comercial." />
     <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {clients.map((client) => <article key={`${client.segment}-${client.operation}`} className={clients.length === 1 ? "md:col-span-2" : ""}>
         <div className="grid gap-3">{client.photos.map((photo) => <figure key={photo.image}><img src={photo.image} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />{photo.caption && <figcaption className="mt-2 text-sm text-institutional-muted">{photo.caption}</figcaption>}</figure>)}</div>

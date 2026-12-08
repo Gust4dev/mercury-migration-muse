@@ -1,8 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { absoluteUrl, isPrivatePath, jsonLdGraph, serializeJsonLd, SITE_URL } from "@/lib/seo";
-import { communityIndicatorsDataset, communityIndicatorsId, glpInitiativesId, pageAbout, pageMainEntity, pageMentions, publicEntitySchemas } from "@/lib/semantic";
-import { usePublicIndicators } from "@/lib/institutional/indicators";
+import { glpInitiativesId, pageAbout, pageMainEntity, pageMentions, publicEntitySchemas } from "@/lib/semantic";
 import { initiativeCatalog, usePublicInitiatives } from "@/lib/institutional/initiatives";
 
 interface SEOProps {
@@ -34,8 +33,6 @@ const SEO = ({
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
-  const hasIndicatorPage = ['/', '/segmentos/glp', '/comunidade'].includes(pathname);
-  const { data: indicators = [] } = usePublicIndicators(pathname, !hidden && hasIndicatorPage);
   const { data: initiatives = [] } = usePublicInitiatives('glp', !hidden && pathname === '/segmentos/glp');
 
   const jsonLdArray = jsonLd
@@ -43,9 +40,7 @@ const SEO = ({
       ? jsonLd
       : [jsonLd]
     : [];
-  const indicatorDataset = hasIndicatorPage ? communityIndicatorsDataset(indicators) : null;
   const mentions = pageMentions(pathname);
-  if (indicatorDataset) mentions.push({ '@id': communityIndicatorsId });
   if (initiatives.length && pathname === '/segmentos/glp' && !mentions.some(item => item['@id'] === glpInitiativesId)) {
     mentions.push({ '@id': glpInitiativesId });
   }
@@ -69,7 +64,6 @@ const SEO = ({
     webPage,
     ...publicEntitySchemas(pathname),
     ...jsonLdArray,
-    ...(indicatorDataset ? [indicatorDataset] : []),
     ...(initiatives.length && pathname === '/segmentos/glp' ? [initiativeCatalog(initiatives)] : []),
   ]);
 

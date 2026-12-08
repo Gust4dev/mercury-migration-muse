@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
 import SEO from "@/components/SEO";
 import { absoluteUrl, breadcrumb } from "@/lib/seo";
@@ -153,6 +153,7 @@ const Catalogo = ({ mode = "catalogo" }: { mode?: Mode }) => {
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
         <h1 className="font-heading text-2xl font-bold">{title}</h1>
+        {mode === "segmento" && slug === "revenda-de-gas" && <p className="text-sm mt-1"><Link to="/segmentos/glp" className="underline underline-offset-4">Marketing especializado para revendas de gás</Link></p>}
         <p className="text-sm text-muted-foreground mt-1">
           {loading ? "Carregando produtos..." : `${products.length} produto(s) encontrado(s)`}
         </p>

@@ -68,6 +68,7 @@ const TechnologyPage = () => (
         <Link to="/solucoes/automacao" className="text-institutional-black underline underline-offset-4">Automação de atendimento no WhatsApp</Link>
         <Link to="/solucoes/inteligencia-comercial" className="text-institutional-black underline underline-offset-4">Inteligência comercial e remarketing</Link>
         <Link to="/vendimais" className="text-institutional-black underline underline-offset-4">Solução Vendi.Mais®</Link>
+        <Link to="/segmentos/glp" className="text-institutional-black underline underline-offset-4">Tecnologia para revendas de gás</Link>
       </nav></section>
       <InstitutionalCta title="Veja como a Mercury Nexus® pode fazer parte da sua operação." description="Converse com nossa equipe sobre atendimento, relacionamento, automação e organização comercial." />
     </InstitutionalLayout>

@@ -89,6 +89,7 @@ const SolutionDetailPage = () => {
             ))}
             {segmentDetails.map((segment) => <Link key={segment.slug} to={`/segmentos/${segment.slug}`} className="text-institutional-black underline underline-offset-4">{segment.name}</Link>)}
             <Link to="/tecnologia" className="text-institutional-black underline underline-offset-4">Plataforma Nexus</Link>
+            <Link to="/segmentos/glp" className="text-institutional-black underline underline-offset-4">Soluções para aumentar as vendas de GLP</Link>
           </div>
         </section>
         <InstitutionalCta title={`Vamos conversar sobre ${solution.name.toLowerCase()}?`} description="Conte para nossa equipe como sua empresa trabalha hoje e quais desafios você precisa resolver." />

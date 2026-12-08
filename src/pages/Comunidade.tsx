@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import SEO from "@/components/SEO";
 import { breadcrumb } from "@/lib/seo";
 import InstitutionalIndicators from "@/components/institutional/InstitutionalIndicators";
+import { routeFaqs } from "@/components/institutional/semantic-content";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,6 +15,7 @@ const CONVERSAS_POSTER = "/comunidade/conversas-poster.jpg";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
 const WA_NUMBER = "556293618627";
+const BENEFICIOS = ["Networking com revendedores de diferentes estados","Troca de experiências empresariais","Estratégias para vender mais gás","Conhecimento sobre marketing e tecnologia","Desenvolvimento comercial","Informações relevantes sobre o mercado de GLP","Participação gratuita"];
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const BANDEIRAS = ["Bandeira Branca (Independente)","Ultragaz","Copa Energia","Nacional Gás","Supergasbras","Consigaz","Outra"];
 const PERFIS = ["Dono de revenda","Entregador","Agência de marketing","Software","Outro"];
@@ -49,6 +51,8 @@ export default function Comunidade() {
   const [done, setDone] = useState<{ protocol: string; url: string } | null>(null);
   const [cities, setCities] = useState<string[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const started = useRef(false);
+  const markStart = () => { if (started.current) return; started.current = true; try { (window as any).fbq?.("trackCustom", "ComunidadeFormStart"); } catch {} };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -131,14 +135,17 @@ export default function Comunidade() {
 
   return (
     <div className="min-h-screen bg-card text-foreground" style={{ fontFamily: "'Questrial', sans-serif" }}>
-      <SEO title="Comunidade GLP Brasil | Grupo de Revendedores de Gás" description="Comunidade gratuita para revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP." canonical="/comunidade" jsonLd={breadcrumb([["Início", "/"], ["Comunidade GLP Brasil", "/comunidade"]])} />
+      <SEO title="Grupo Gratuito de Revendedores de Gás e GLP | Mercury" description="Participe gratuitamente do grupo de WhatsApp de revendedores de gás e GLP. Conheça empresários de todo o Brasil, compartilhe experiências e aprenda estratégias de vendas." canonical="/comunidade" jsonLd={breadcrumb([["Início", "/"], ["Comunidade GLP Brasil", "/comunidade"]])} />
       <main className="mx-auto w-full max-w-md px-4 pt-6 pb-10 sm:py-12">
         <img src={logo} alt="Mercury Gestora" className="h-8 w-auto mx-auto mb-6" />
         <div className="flex flex-col items-center mb-6">
           <img src={GLP_ICON} alt="Comunidade Revendas de GLP" width={112} height={112} className="h-28 w-28 rounded-full object-cover" />
           <p className="mt-2 text-sm font-semibold">Revendas de GLP</p>
         </div>
-        <h1 className="text-[1.7rem] sm:text-4xl font-bold text-center leading-tight">Faça parte da <span className="text-primary">Comunidade GLP Brasil!</span></h1>
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold text-center leading-tight">Grupo gratuito de <span className="text-primary">revendedores de gás do Brasil.</span></h1>
+        <p className="mt-3 text-center text-base">Faça parte da Comunidade Mercury GLP Brasil e conecte-se com empresários que enfrentam os mesmos desafios comerciais que você.</p>
+        <p className="mt-3 text-center text-sm text-muted-foreground">Um espaço gratuito para revendedores de gás e profissionais do mercado de GLP compartilharem experiências, conhecerem estratégias comerciais, acompanharem informações do setor e desenvolverem seus negócios.</p>
+        <a href="#formulario" onClick={() => track("ViewContent", { content_name: "CTA participar — Comunidade" })} className="mt-5 flex h-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">Participar gratuitamente da comunidade</a>
 
         <section className="mt-8">
           <h2 className="text-xl font-bold text-center">Veja como é a <span className="text-primary">conversa</span> na comunidade</h2>
@@ -156,7 +163,7 @@ export default function Comunidade() {
             <a href={done.url} onClick={() => track("Contact")} className="mt-5 flex h-14 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">ABRIR WHATSAPP</a>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="mt-8 space-y-4 rounded-3xl bg-background/60 p-4 sm:p-6 border border-border">
+          <form id="formulario" aria-label="Cadastro na comunidade" onSubmit={submit} onFocusCapture={markStart} noValidate className="mt-8 space-y-4 rounded-3xl bg-background/60 p-4 sm:p-6 border border-border">
             <div>
               <label className="block text-sm text-muted-foreground mb-1">Sou:</label>
               <select className={input} value={f.perfil} onChange={set("perfil")}>
@@ -201,8 +208,16 @@ export default function Comunidade() {
 
         <p className="mt-8 text-center text-muted-foreground">Conecte-se gratuitamente com revendedores de gás de todo o Brasil. Compartilhe experiências, estratégias e novidades do mercado de GLP.</p>
         <p className="mt-3 text-center text-sm text-primary">Comunidade exclusiva para profissionais do setor de revenda de gás.</p>
-        <p className="mt-4 text-center text-sm text-muted-foreground">Uma iniciativa da Mercury Gestora, conectada ao ecossistema <Link to="/segmentos/glp" className="underline underline-offset-4">Mercury GLP</Link> de marketing, tecnologia e desenvolvimento de revendas.</p>
+        <p className="mt-4 text-center text-sm text-muted-foreground">Uma iniciativa da Mercury Gestora, conectada à <Link to="/segmentos/glp" className="underline underline-offset-4">Mercury GLP, marketing especializado para revendas de gás</Link>.</p>
+        <section className="mt-8" aria-labelledby="beneficios-comunidade">
+          <h2 id="beneficios-comunidade" className="text-xl font-bold text-center">O que você encontra na comunidade</h2>
+          <ul className="mt-4 space-y-2 text-sm">{BENEFICIOS.map((b) => <li key={b} className="flex items-start gap-2"><CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{b}</li>)}</ul>
+        </section>
         <InstitutionalIndicators path="/comunidade" operational />
+        <section className="mt-8" aria-labelledby="faq-comunidade">
+          <h2 id="faq-comunidade" className="text-xl font-bold text-center">Perguntas frequentes</h2>
+          <div className="mt-4 border-t border-border">{routeFaqs["/comunidade"].map((e) => <details key={e.question} className="border-b border-border py-4"><summary className="cursor-pointer"><h3 className="inline text-base font-semibold">{e.question}</h3></summary><p className="mt-2 text-sm text-muted-foreground">{e.answer}</p></details>)}</div>
+        </section>
       </main>
       <footer className="py-6 text-center text-xs text-muted-foreground border-t border-border">Comunidade GLP Brasil — Uma iniciativa Mercury Gestora.</footer>
     </div>

@@ -15,6 +15,7 @@ const HomeCommunity = () => <section className="bg-institutional-black py-16 tex
       <p className="mt-5 text-sm leading-6 text-institutional-white/70">Presente nas cinco regiões do Brasil. Indicadores da comunidade empresarial, não da carteira de clientes da Mercury.</p>
       <p className="mt-2 text-xs leading-5 text-institutional-white/70">Mapa: composição da comunidade informada pela administração em novembro de 2026.</p>
       <Button asChild variant="ghost" className="institutional-button mt-7 h-auto bg-institutional-yellow text-institutional-black hover:bg-institutional-yellow/85 hover:text-institutional-black"><Link to={communityAuthority.destination} onClick={() => trackInstitutionalEvent("ViewContent", "Faça parte da Comunidade Mercury GLP Brasil")}>Faça parte gratuitamente <ArrowRight size={17} /></Link></Button>
+      <Link to="/segmentos/glp" className="ml-0 mt-4 block text-sm text-institutional-white underline underline-offset-4 sm:ml-6 sm:mt-0 sm:inline">Conheça a Mercury GLP</Link>
     </div></Reveal>
     <Reveal delay={100}><BrazilCommunityMap /></Reveal>
   </div>
