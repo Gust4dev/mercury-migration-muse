@@ -8,8 +8,8 @@ import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { CookieSettingsLink } from "@/components/CookieConsent";
-import { trackEvent } from "@/lib/analytics";
-import { buildWhatsAppMessage, settleWithin, SUBMIT_TIMEOUT_MS } from "@/lib/comunidade-submit";
+import { buildCtaId, trackEvent } from "@/lib/analytics";
+import { buildWhatsAppMessage, isFirstLeadConfirmation, settleWithin, SUBMIT_TIMEOUT_MS } from "@/lib/comunidade-submit";
 import logo from "@/assets/mercury-logo.png";
 // Served from public/ because the main domain is hosted outside Lovable and cannot serve /__l5e/ CDN assets.
 const GLP_ICON = "/comunidade/comunidade-glp.png";
@@ -110,6 +110,7 @@ export default function Comunidade() {
       return setErrors(errs);
     }
     setErrors({}); setLoading(true);
+    trackEvent("form_submit_attempt", { form_id: "formulario", cta_id: buildCtaId("/comunidade", "formulario", "envio") });
     const perfil = f.perfil === "Outro" ? `Outro: ${f.perfilOutro.trim()}` : f.perfil;
     const bandeira = f.bandeira === "Outra" ? `Outra: ${f.outra.trim()}` : f.bandeira;
     // Contingência: o WhatsApp abre mesmo se o cadastro ou a planilha não responderem em 5 segundos.
@@ -136,7 +137,8 @@ export default function Comunidade() {
     track("Lead", { content_name: "Comunidade GLP Brasil" });
     // GA4: somente nomes de eventos e motivos; nenhum dado preenchido é enviado.
     const pending = !protocol ? "cadastro_nao_confirmado" : !sheetConfirmed ? "planilha_pendente" : null;
-    if (protocol) trackEvent("generate_lead", { form_id: "formulario", lead_type: "comunidade_glp" });
+    // Somente cadastro novo confirmado: reenvios do mesmo protocolo neste navegador não contam outra vez.
+    if (protocol && isFirstLeadConfirmation(protocol)) trackEvent("generate_lead", { form_id: "formulario", lead_type: "comunidade_glp" });
     if (pending) {
       trackEvent("form_error", { form_id: "formulario", error_type: pending });
       trackEvent("whatsapp_fallback", { form_id: "formulario", reason: pending });
@@ -182,7 +184,7 @@ export default function Comunidade() {
             <a href={`https://wa.me/${WA_NUMBER}`} onClick={(e) => { e.preventDefault(); track("Contact"); window.location.href = done.url; }} className="mt-5 flex h-14 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">ABRIR WHATSAPP</a>
           </div>
         ) : (
-          <form id="formulario" aria-label="Cadastro na comunidade" onSubmit={submit} onFocusCapture={markStart} noValidate className="mt-8 space-y-4 rounded-3xl bg-background/60 p-4 sm:p-6 border border-border">
+          <form id="formulario" aria-label="Cadastro na comunidade" onSubmit={submit} onFocusCapture={markStart} noValidate data-ga-submit="manual" className="mt-8 space-y-4 rounded-3xl bg-background/60 p-4 sm:p-6 border border-border">
             <div>
               <label className="block text-sm text-muted-foreground mb-1">Sou:</label>
               <select className={input} value={f.perfil} onChange={set("perfil")}>

@@ -4,7 +4,7 @@ import NexusShowcase from "./NexusShowcase";
 import { trackInstitutionalEvent, WHATSAPP_URL } from "./config";
 
 const HomeHero = () => (
-  <section className="institutional-hero bg-institutional-black text-institutional-white">
+  <section data-ga-section="hero" className="institutional-hero bg-institutional-black text-institutional-white">
     <div className="institutional-container">
       <p className="institutional-eyebrow text-institutional-yellow">MERCURY GESTORA</p>
       <h1 className="institutional-display mt-5">Mercury Gestora: marketing e tecnologia para empresas que querem <span className="text-institutional-yellow">crescer.</span></h1>

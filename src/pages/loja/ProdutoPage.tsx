@@ -377,6 +377,7 @@ const ProdutoPage = () => {
               </div>
               <button
                 onClick={handleAdd}
+                data-ga-cta="contratacao"
                 disabled={!!pendingVariant}
                 className="flex-1 h-11 rounded-md bg-primary text-primary-foreground font-bold hover:opacity-90 disabled:opacity-50"
               >

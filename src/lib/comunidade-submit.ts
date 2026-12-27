@@ -26,3 +26,15 @@ export function buildWhatsAppMessage(m: LeadMessage): string {
     : "Cadastro: não confirmado — registro na planilha pendente de confirmação.";
   return `Olá, Mercury! Quero solicitar minha entrada gratuita na Comunidade GLP Brasil.\n\nSou: ${m.perfil}\nRevenda: ${m.revenda.trim()}\nWhatsApp: ${m.whatsapp}\nCidade: ${m.cidade.trim()}\nEstado: ${m.estado}\nBandeira: ${m.bandeira}\nVendas mensais: ${m.vendas}\n${cadastro}\n\nGostaria de receber o convite para participar da comunidade!`;
 }
+
+const CONFIRMED_KEY = "mg_comunidade_confirmados";
+
+/** true na primeira confirmação de um protocolo neste navegador; reenvios do mesmo cadastro devolvem false. */
+export function isFirstLeadConfirmation(protocol: string): boolean {
+  try {
+    const seen: string[] = JSON.parse(localStorage.getItem(CONFIRMED_KEY) || "[]");
+    if (seen.includes(protocol)) return false;
+    localStorage.setItem(CONFIRMED_KEY, JSON.stringify([...seen, protocol].slice(-20)));
+  } catch { /* sem armazenamento: conta como novo */ }
+  return true;
+}

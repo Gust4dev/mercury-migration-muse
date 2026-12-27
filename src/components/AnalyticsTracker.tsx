@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { classifyClick, isUntrackedPath, startAnalytics, trackEvent } from "@/lib/analytics";
+import { buildCtaId, classifyClick, isCommercialEvent, isUntrackedPath, startAnalytics, trackEvent, type ClickInfo } from "@/lib/analytics";
+import { isPrivatePath } from "@/lib/seo";
 import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
 
 const placementOf = (el: Element) =>
@@ -15,6 +16,52 @@ const labelOf = (el: Element) =>
   el.getAttribute("data-ga-label") || el.getAttribute("aria-label") || el.textContent?.trim() ||
   el.querySelector("img[alt]")?.getAttribute("alt") || el.getAttribute("title") || "";
 
+const CLICKABLE = 'a[href],button,[role="button"],[data-ga-event],[data-ga-cta]';
+
+/** Seção de um botão: nome usado no identificador e o elemento que delimita a contagem de posição. */
+function scopeOf(el: Element): { name: string; root: Element } {
+  const marked = el.closest("[data-ga-section]");
+  if (marked) return { name: marked.getAttribute("data-ga-section") || "conteudo", root: marked };
+  const header = el.closest("header");
+  if (header) return { name: "cabecalho", root: header };
+  const footer = el.closest("footer");
+  if (footer) return { name: "rodape", root: footer };
+  const dialog = el.closest('[role="dialog"]');
+  if (dialog) return { name: "janela", root: dialog };
+  const section = el.closest("section");
+  if (section) {
+    const index = Array.from(document.querySelectorAll("section")).indexOf(section) + 1;
+    return { name: section.id || section.getAttribute("aria-labelledby") || `secao-${index}`, root: section };
+  }
+  return { name: "conteudo", root: document.querySelector("main") || document.body };
+}
+
+function describe(el: Element): ClickInfo {
+  const href = el.getAttribute("href");
+  const target = href && href.length > 1 && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+  return {
+    href, label: labelOf(el), placement: placementOf(el), path: window.location.pathname,
+    override: el.getAttribute("data-ga-event"), cta: el.getAttribute("data-ga-cta"),
+    submit: (el as HTMLButtonElement).type === "submit" && !!el.closest("form"),
+    formTarget: !!target && (target.matches("form") || !!target.querySelector("form")),
+  };
+}
+
+const isCommercial = (el: Element) => {
+  const info = describe(el);
+  return !!info.override || isCommercialEvent(classifyClick(info)?.name);
+};
+
+/** Página, seção e posição: botões com o mesmo texto recebem identificadores diferentes. */
+function ctaIdOf(el: Element): string {
+  const explicit = el.getAttribute("data-ga-id");
+  const { name, root } = scopeOf(el);
+  if (explicit) return buildCtaId(window.location.pathname, name, explicit);
+  const siblings = Array.from(root.querySelectorAll(CLICKABLE))
+    .filter((c) => !c.closest("[data-ga-ignore]") && scopeOf(c).root === root && isCommercial(c));
+  return buildCtaId(window.location.pathname, name, siblings.indexOf(el) + 1 || 1);
+}
+
 /** Medição global: vale para todas as rotas atuais e futuras, sem alterar os componentes das páginas. */
 const AnalyticsTracker = () => {
   const { pathname } = useLocation();
@@ -27,12 +74,11 @@ const AnalyticsTracker = () => {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       try {
-        const el = (event.target as Element | null)?.closest?.('a[href],button,[role="button"],[data-ga-event]');
+        const el = (event.target as Element | null)?.closest?.(CLICKABLE);
         if (!el || el.closest("[data-ga-ignore]")) return;
-        const tracked = classifyClick({
-          href: el.getAttribute("href"), label: labelOf(el), placement: placementOf(el),
-          path: window.location.pathname, override: el.getAttribute("data-ga-event"),
-        });
+        const info = describe(el);
+        let tracked = classifyClick(info);
+        if (tracked && (info.override || isCommercialEvent(tracked.name))) tracked = classifyClick({ ...info, ctaId: ctaIdOf(el) });
         if (tracked) trackEvent(tracked.name, tracked.params);
       } catch { /* ignora */ }
     };
@@ -49,9 +95,22 @@ const AnalyticsTracker = () => {
         trackEvent("form_fill_start", { form_id: formId });
       } catch { /* ignora */ }
     };
+    // Envio válido de formulário. Formulários com validação própria marcam data-ga-submit="manual" e enviam o evento depois de validar.
+    const onSubmit = (event: Event) => {
+      try {
+        const form = event.target as HTMLFormElement | null;
+        const path = window.location.pathname;
+        if (!form?.matches?.("form") || form.closest("[data-ga-ignore]") || form.getAttribute("data-ga-submit") === "manual") return;
+        if (isPrivatePath(path) || form.querySelectorAll("input,select,textarea").length < 2 || !form.checkValidity()) return;
+        const formId = form.id || form.getAttribute("name") || "formulario";
+        trackEvent("form_submit_attempt", { form_id: formId, cta_id: buildCtaId(path, formId, "envio") });
+      } catch { /* ignora */ }
+    };
     document.addEventListener("click", onClick, true);
     document.addEventListener("focusin", onFocus, true);
+    document.addEventListener("submit", onSubmit, true);
     return () => {
+      document.removeEventListener("submit", onSubmit, true);
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("focusin", onFocus, true);
     };

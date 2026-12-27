@@ -11,7 +11,7 @@ const InstitutionalCta = ({
   title = "Qual é o próximo passo da sua empresa?",
   description = "Converse com nossa equipe e descubra como a Mercury pode ajudar seu negócio a conquistar clientes, melhorar processos e crescer.",
 }: InstitutionalCtaProps) => (
-  <section className="bg-institutional-yellow py-16 text-institutional-black sm:py-20">
+  <section data-ga-section="cta-final" className="bg-institutional-yellow py-16 text-institutional-black sm:py-20">
     <div className="institutional-container grid items-end gap-8 lg:grid-cols-[1fr_auto]">
       <div className="max-w-3xl">
         <p className="institutional-eyebrow text-institutional-black/60">VAMOS CONVERSAR</p>

@@ -37,28 +37,55 @@ export function safeText(text: string | null | undefined): string {
     .slice(0, 80);
 }
 
-export interface ClickInfo { href?: string | null; label: string; placement: string; path: string; override?: string | null }
+export interface ClickInfo {
+  href?: string | null; label: string; placement: string; path: string; override?: string | null;
+  /** Identificador individual do botão: página, seção e posição. */
+  ctaId?: string;
+  /** Botão que envia um formulário: o envio válido é medido como form_submit_attempt, não como clique. */
+  submit?: boolean;
+  /** Âncora que leva a um formulário da própria página. */
+  formTarget?: boolean;
+  /** Tipo declarado no botão (data-ga-cta), para ações de contratação sem link. */
+  cta?: string | null;
+}
 export interface TrackedEvent { name: string; params: Params }
 
 const SERVICE_PATH = /^\/(solucoes\/[^/]+|segmentos\/[^/]+|tecnologia|creatto|vendimais|vendi-mais)\/?$/;
 
-/** Decide o evento de um clique. Nunca inclui a consulta do link, onde ficam as mensagens de WhatsApp. */
-export function classifyClick({ href, label, placement, path, override }: ClickInfo): TrackedEvent | null {
+const slug = (text: string) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Identificador individual de um contato comercial: página, seção e posição dentro da seção. */
+export const buildCtaId = (path: string, section: string, position: number | string) =>
+  [slug(path) || "home", slug(section) || "conteudo", String(position)].join("_").slice(0, 100);
+
+/**
+ * Decide o evento de um clique. Nunca inclui a consulta do link, onde ficam as mensagens de WhatsApp.
+ * Contato comercial: whatsapp_click (WhatsApp) ou cta_click (e-mail, telefone, ida ao formulário, contratação), nunca os dois.
+ * Navegação (menus, links institucionais, "Saiba mais") vira navigation_click e não conta como contato.
+ */
+export function classifyClick({ href, label, placement, path, override, ctaId, submit, formTarget, cta }: ClickInfo): TrackedEvent | null {
   const cta_text = safeText(label);
   if (isUntrackedPath(path) || (isPrivatePath(path) && !override) || !cta_text) return null;
   const base: Params = { cta_text, cta_location: placement, page_path: path };
-  if (override) return { name: override, params: base };
-  if (!href || href.startsWith("#")) return { name: "cta_click", params: { ...base, link_type: href ? "ancora" : "botao" } };
-  if (/^mailto:/i.test(href)) return { name: "cta_click", params: { ...base, link_type: "email" } };
-  if (/^tel:/i.test(href)) return { name: "cta_click", params: { ...base, link_type: "telefone" } };
-  if (/^whatsapp:/i.test(href)) return { name: "whatsapp_click", params: { ...base, link_domain: "whatsapp" } };
-  let url: URL;
-  try { url = new URL(href, "https://mercurygestora.com.br"); } catch { return null; }
-  const host = url.hostname.replace(/^www\./, "");
-  if (/^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com)$/.test(host)) {
-    return { name: "whatsapp_click", params: { ...base, link_domain: host } };
+  const commercial: Params = { ...base, cta_id: ctaId };
+  if (override) return { name: override, params: commercial };
+  if (submit) return null;
+  if (href && /^whatsapp:/i.test(href)) return { name: "whatsapp_click", params: { ...commercial, link_domain: "whatsapp" } };
+  if (href && /^mailto:/i.test(href)) return { name: "cta_click", params: { ...commercial, cta_type: "email" } };
+  if (href && /^tel:/i.test(href)) return { name: "cta_click", params: { ...commercial, cta_type: "telefone" } };
+  let url: URL | null = null;
+  if (href && !href.startsWith("#")) {
+    try { url = new URL(href, "https://mercurygestora.com.br"); } catch { return null; }
   }
-  if (host !== "mercurygestora.com.br") return { name: "cta_click", params: { ...base, link_type: "externo", link_domain: host } };
+  const host = url?.hostname.replace(/^www\./, "");
+  if (host && /^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com)$/.test(host)) {
+    return { name: "whatsapp_click", params: { ...commercial, link_domain: host } };
+  }
+  if (cta || formTarget) return { name: "cta_click", params: { ...commercial, cta_type: cta || "formulario" } };
+  if (!href) return { name: "ui_click", params: base };
+  if (!url) return { name: "navigation_click", params: { ...base, link_type: "ancora" } };
+  if (host !== "mercurygestora.com.br") return { name: "navigation_click", params: { ...base, link_type: "externo", link_domain: host } };
   const product = url.pathname.match(/^\/loja\/produto\/([^/]+)\/?$/);
   if (product) {
     return { name: "select_item", params: { ...base, item_list_name: path, items: [{ item_id: product[1], item_name: cta_text }] } };
@@ -66,8 +93,11 @@ export function classifyClick({ href, label, placement, path, override }: ClickI
   if (SERVICE_PATH.test(url.pathname)) {
     return { name: "select_content", params: { ...base, content_type: "servico", content_id: url.pathname } };
   }
-  return { name: "cta_click", params: { ...base, link_type: "interno", link_path: url.pathname } };
+  return { name: "navigation_click", params: { ...base, link_type: "interno", link_path: url.pathname } };
 }
+
+/** Eventos de clique que representam um contato comercial e recebem identificador individual. */
+export const isCommercialEvent = (name: string | undefined) => name === "whatsapp_click" || name === "cta_click";
 
 let started = false;
 

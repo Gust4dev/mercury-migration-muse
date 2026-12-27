@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildWhatsAppMessage, settleWithin, SUBMIT_TIMEOUT_MS } from "./comunidade-submit";
+import { buildWhatsAppMessage, isFirstLeadConfirmation, settleWithin, SUBMIT_TIMEOUT_MS } from "./comunidade-submit";
 
 const base = { perfil: "Dono de revenda", revenda: " Gás Bom ", whatsapp: "(62) 99999-0000", cidade: "Anápolis", estado: "GO", bandeira: "Consigaz", vendas: "101 a 300" };
 
@@ -35,5 +35,14 @@ describe("contingência do cadastro da Comunidade", () => {
     vi.useRealTimers();
     await expect(settleWithin(Promise.reject(new Error("offline")), 50)).resolves.toBeNull();
     await expect(settleWithin(Promise.resolve("ok"), 50)).resolves.toBe("ok");
+  });
+});
+
+describe("confirmação de novo cadastro", () => {
+  it("conta o cadastro uma vez e ignora o reenvio do mesmo protocolo", () => {
+    localStorage.clear();
+    expect(isFirstLeadConfirmation("GLP-AAAA1111")).toBe(true);
+    expect(isFirstLeadConfirmation("GLP-AAAA1111")).toBe(false);
+    expect(isFirstLeadConfirmation("GLP-BBBB2222")).toBe(true);
   });
 });

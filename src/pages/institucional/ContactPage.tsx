@@ -18,7 +18,7 @@ const ContactPage = () => (
         title="Vamos entender o próximo passo da sua empresa."
         description="Conte o que sua empresa precisa. Nossa equipe está pronta para conversar sobre clientes, atendimento, tecnologia, operação comercial e desenvolvimento de produtos."
       />
-      <section className="bg-institutional-white py-16 sm:py-24">
+      <section data-ga-section="contatos" className="bg-institutional-white py-16 sm:py-24">
         <div className="institutional-container grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
           <div>
             <p className="institutional-eyebrow text-institutional-muted">CANAIS OFICIAIS</p>

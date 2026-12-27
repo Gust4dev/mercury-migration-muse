@@ -15,7 +15,7 @@ interface PageHeroProps {
 }
 
 const PageHero = ({ eyebrow, title, description, children, image, imageSrcSet, imageAlt, imageCaption, squareImage = false, light = false, logo }: PageHeroProps) => (
-  <section className={`${light ? "bg-institutional-light text-institutional-black" : "bg-institutional-black text-institutional-white"} pb-16 pt-32 sm:pb-20 sm:pt-40`}>
+  <section data-ga-section="hero" className={`${light ? "bg-institutional-light text-institutional-black" : "bg-institutional-black text-institutional-white"} pb-16 pt-32 sm:pb-20 sm:pt-40`}>
     <div className={`institutional-container grid items-center gap-10 ${image ? "lg:grid-cols-2 lg:gap-16" : ""}`}>
       <div className={image ? "" : "max-w-4xl"}>
         {logo && <img src={logo} alt="" aria-hidden="true" className="mb-5 h-16 w-16 rounded-2xl object-cover" />}
