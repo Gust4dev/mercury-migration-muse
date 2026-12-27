@@ -1,6 +1,6 @@
 # Roadmap
 
-## Prova de conceito autorizada — pré-renderização Mercury GLP
+## Pré-renderização Mercury GLP — suspensa pelo proprietário (não executar na geração do site)
 - [x] Criar entrada de servidor e hidratação exclusiva de `/segmentos/glp`, preservando `createRoot` nas demais rotas
 - [x] Pré-carregar somente indicadores e iniciativas públicas, serializar o estado com segurança e falhar o build se os dados essenciais faltarem
 - [x] Gerar HTML inicial completo com metadados, conteúdo, FAQ, links, imagens, breadcrumbs e dados estruturados sem duplicações

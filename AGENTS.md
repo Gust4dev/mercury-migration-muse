@@ -17,4 +17,4 @@
 - Published institutional initiatives use ItemList with their actual stages, not automatic Service offers; an active partnership does not establish commercial availability.
 - IndexNow uses a public validation key, an admin-readable event queue and server-side canonical URL allowlisting; public wake calls can drain only database-created events, never supply URLs.
 - Static IndexNow changes are reconciled from the production content manifest after a signed Vercel production deployment webhook; builds and previews must not notify search engines about unpublished content.
-- Initial HTML: postbuild scripts/canonical-html.mjs writes canonical/og:url per sitemap route; scripts/prerender-glp.mjs uses the React StaticRouter entry to prerender only /segmentos/glp with prefetched public queries and safe dehydrated state, while all other routes retain createRoot.
+- Initial HTML: postbuild runs only scripts/canonical-html.mjs (canonical/og:url per sitemap route); the GLP prerender (scripts/prerender-glp.mjs, entry-server) is suspended by the owner and must stay out of the build, since it also fails the build when the backend is unreachable.
