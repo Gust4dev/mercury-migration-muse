@@ -1,3 +1,8 @@
+## Reformulação comercial Mercury GLP — concluída no preview
+- [x] Aplicar a nova apresentação visual somente em `/segmentos/glp`, preservando SEO, FAQs, rastreamentos e integrações
+- [x] Otimizar as imagens reais enviadas e reutilizar capturas autorizadas da Mercury Nexus
+- [x] Validar a página em 390px, 768px e 1440px, sem publicar
+
 # Roadmap
 
 ## Pré-renderização Mercury GLP — suspensa pelo proprietário (não executar na geração do site)

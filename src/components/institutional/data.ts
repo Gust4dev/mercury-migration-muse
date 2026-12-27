@@ -1,8 +1,8 @@
-import glpImage from "@/assets/institutional/glp-cliente.webp";
+import glpImage from "@/assets/institutional/glp-operacao.webp";
 import farmaImage from "@/assets/institutional/farma-cliente.webp";
 import autoImage from "@/assets/institutional/auto-cliente.webp";
-import glpSmall from "@/assets/institutional/glp-cliente-480.webp";
-import glpMedium from "@/assets/institutional/glp-cliente-800.webp";
+import glpSmall from "@/assets/institutional/glp-operacao-480.webp";
+import glpMedium from "@/assets/institutional/glp-operacao-800.webp";
 import farmaSmall from "@/assets/institutional/farma-cliente-480.webp";
 import farmaMedium from "@/assets/institutional/farma-cliente-800.webp";
 import autoSmall from "@/assets/institutional/auto-cliente-480.webp";
@@ -163,8 +163,8 @@ export const segmentDetails: SegmentDetail[] = [
     introduction:
       "A Mercury GLP é a vertical da Mercury Gestora especializada no desenvolvimento comercial de revendas de gás. Integra Google Ads e Meta Ads, otimização do Perfil da Empresa no Google, automação com a Mercury Nexus®, remarketing e comunidade empresarial nacional, em uma atuação desenhada para a rotina de quem vende e entrega gás de cozinha.",
     image: glpImage,
-    imageSrcSet: `${glpSmall} 480w, ${glpMedium} 800w, ${glpImage} 900w`,
-    imageAlt: "Botijões de gás organizados na revenda de um cliente da Mercury GLP",
+    imageSrcSet: `${glpSmall} 480w, ${glpMedium} 800w, ${glpImage} 1600w`,
+    imageAlt: "Equipe e caminhão em operação de GLP com botijões",
     imageIsIllustrative: false,
     audiences: ["Revendas de gás de cozinha", "Distribuidoras e pontos de venda", "Operações de entrega de GLP"],
     challenges: [
