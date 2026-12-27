@@ -2,6 +2,9 @@
 import { isPrivatePath } from "@/lib/seo";
 
 export const GA_MEASUREMENT_ID = "G-3GM8LXBKJY";
+/** Contentor oficial (Google tag) que carrega o script; o ID de medição acima é o destino GA4 dentro dele.
+ *  O Google não entrega o script pelo ID de medição desta propriedade (404), somente pelo contentor. */
+export const GOOGLE_TAG_ID = "GT-W6B4CZD6";
 
 type Params = Record<string, string | number | boolean | undefined | Record<string, string>[]>;
 type GtagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
@@ -88,7 +91,9 @@ export function startAnalytics() {
     gtag("set", "developer_id.dZjgwMW", true);
     // send_page_view desligado: a primeira visualização é enviada abaixo sem parâmetros pessoais do endereço.
     // As trocas de rota são contadas pela medição otimizada do GA4 (alterações no histórico do navegador).
-    gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
+    // A configuração usa o contentor: configurar direto o ID de medição faz o Google buscar um script que não existe (404)
+    // e nenhum evento sai. O contentor encaminha os eventos ao destino GA4 (GA_MEASUREMENT_ID).
+    gtag("config", GOOGLE_TAG_ID, { send_page_view: false });
     window.setTimeout(() => {
       try {
         gtag("event", "page_view", { page_location: safeLocation(window.location.href), page_title: document.title });
@@ -96,7 +101,7 @@ export function startAnalytics() {
     }, 300);
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`;
     document.head.appendChild(script);
   } catch { /* o site segue funcionando sem medição */ }
 }
@@ -105,6 +110,6 @@ export function startAnalytics() {
 export function trackEvent(name: string, params: Params = {}) {
   try {
     if (!started || typeof window === "undefined" || isUntrackedPath(window.location.pathname)) return;
-    gtag("event", name, { page_path: window.location.pathname, ...params });
+    gtag("event", name, { page_path: window.location.pathname, page_location: safeLocation(window.location.href), ...params });
   } catch { /* ignora */ }
 }
