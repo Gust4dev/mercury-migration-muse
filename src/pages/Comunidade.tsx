@@ -7,6 +7,7 @@ import { routeFaqs } from "@/components/institutional/semantic-content";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { buildWhatsAppMessage, settleWithin, SUBMIT_TIMEOUT_MS } from "@/lib/comunidade-submit";
 import logo from "@/assets/mercury-logo.png";
 // Served from public/ because the main domain is hosted outside Lovable and cannot serve /__l5e/ CDN assets.
 const GLP_ICON = "/comunidade/comunidade-glp.png";
@@ -48,7 +49,7 @@ export default function Comunidade() {
   const [f, setF] = useState({ perfil: "", perfilOutro: "", revenda: "", whatsapp: "", cidade: "", estado: "", bandeira: "", outra: "", vendas: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState<{ protocol: string; url: string } | null>(null);
+  const [done, setDone] = useState<{ protocol: string | null; url: string } | null>(null);
   const [cities, setCities] = useState<string[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const started = useRef(false);
@@ -108,24 +109,31 @@ export default function Comunidade() {
     setErrors({}); setLoading(true);
     const perfil = f.perfil === "Outro" ? `Outro: ${f.perfilOutro.trim()}` : f.perfil;
     const bandeira = f.bandeira === "Outra" ? `Outra: ${f.outra.trim()}` : f.bandeira;
-    const { data, error } = await supabase.rpc("submit_comunidade_lead", {
-      _perfil: perfil, _revenda: f.revenda, _whatsapp: f.whatsapp, _cidade: f.cidade, _estado: f.estado,
-      _bandeira: bandeira, _vendas: f.vendas, _utm: utm,
-    });
-    setLoading(false);
-    if (error || !data) return setErrors({ form: "Não foi possível salvar seu cadastro. Tente novamente." });
-    track("Lead", { content_name: "Comunidade GLP Brasil" });
-    // Envia para a planilha em segundo plano; não bloqueia o WhatsApp se falhar.
+    // Contingência: o WhatsApp abre mesmo se o cadastro ou a planilha não responderem em 5 segundos.
+    const deadline = Date.now() + SUBMIT_TIMEOUT_MS;
+    let protocol: string | null = null;
+    let sheetConfirmed = false;
     try {
-      fetch(`https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/comunidade-sheets-sync`, {
-        method: "POST", keepalive: true,
-        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ protocol: data }),
-      }).catch(() => {});
-    } catch { /* ignora */ }
-    const msg = `Olá, Mercury! Quero solicitar minha entrada gratuita na Comunidade GLP Brasil.\n\nSou: ${perfil}\nRevenda: ${f.revenda.trim()}\nWhatsApp: ${f.whatsapp}\nCidade: ${f.cidade.trim()}\nEstado: ${f.estado}\nBandeira: ${bandeira}\nVendas mensais: ${f.vendas}\nCadastro: ${data}\n\nGostaria de receber o convite para participar da comunidade!`;
+      const saved = await settleWithin(supabase.rpc("submit_comunidade_lead", {
+        _perfil: perfil, _revenda: f.revenda, _whatsapp: f.whatsapp, _cidade: f.cidade, _estado: f.estado,
+        _bandeira: bandeira, _vendas: f.vendas, _utm: utm,
+      }), SUBMIT_TIMEOUT_MS);
+      if (saved && !saved.error && typeof saved.data === "string" && /^GLP-[A-F0-9]{8}$/.test(saved.data)) protocol = saved.data;
+      if (protocol) {
+        // keepalive mantém o envio à planilha em andamento mesmo depois do redirecionamento.
+        const synced = await settleWithin(fetch(`https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/comunidade-sheets-sync`, {
+          method: "POST", keepalive: true,
+          headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+          body: JSON.stringify({ protocol }),
+        }).then((res) => (res.ok ? res.json() : null)), deadline - Date.now());
+        sheetConfirmed = synced?.synced === true;
+      }
+    } catch { /* segue para o WhatsApp */ }
+    setLoading(false);
+    track("Lead", { content_name: "Comunidade GLP Brasil" });
+    const msg = buildWhatsAppMessage({ perfil, revenda: f.revenda, whatsapp: f.whatsapp, cidade: f.cidade, estado: f.estado, bandeira, vendas: f.vendas, protocol, sheetConfirmed });
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-    setDone({ protocol: data as string, url });
+    setDone({ protocol, url });
     track("Contact");
     window.location.href = url;
   };
@@ -159,7 +167,7 @@ export default function Comunidade() {
           <div className="mt-8 rounded-3xl border border-primary/40 bg-muted p-6 text-center">
             <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
             <h2 className="mt-3 text-xl font-bold">Cadastro recebido!</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Protocolo <strong className="text-foreground">{done.protocol}</strong>. Agora envie a mensagem no WhatsApp para concluir sua solicitação.</p>
+            <p className="mt-2 text-sm text-muted-foreground">{done.protocol && <>Protocolo <strong className="text-foreground">{done.protocol}</strong>. </>}Agora envie a mensagem no WhatsApp para concluir sua solicitação.</p>
             <a href={done.url} onClick={() => track("Contact")} className="mt-5 flex h-14 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">ABRIR WHATSAPP</a>
           </div>
         ) : (
