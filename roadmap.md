@@ -91,3 +91,4 @@
 - [ ] Validar chave sem redirecionamento no domínio canônico — depende de alinhar apex/www externamente
 - [ ] Ativar webhook de publicações — plano Vercel desconhecido, acesso externo e VERCEL_WEBHOOK_SECRET pendentes; nenhum upgrade autorizado
 - [ ] Confirmar recebimento de lote real pela API — depende da chave publicada/validada; teste atual foi bloqueado antes do envio
+- [ ] GA4: ID G-3GM8LXBKJY retorna 404 no Google — aguardando confirmação do ID pelo proprietário; validar no domínio oficial após publicação na Vercel

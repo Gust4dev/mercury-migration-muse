@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/CookieConsent";
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import mercuryLogo from "@/assets/mercury-logo.png";
@@ -110,6 +111,7 @@ const InstitutionalFooter = () => (
 
       <div className="flex flex-col gap-3 pt-6 text-xs text-institutional-white/40 sm:flex-row sm:items-center sm:justify-between">
         <p>CNPJ: 50.884.134/0001-90</p>
+        <CookieSettingsLink />
         <p>© {new Date().getFullYear()} Mercury Gestora. Todos os direitos reservados.</p>
       </div>
     </div>

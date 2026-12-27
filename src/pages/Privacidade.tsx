@@ -1,5 +1,6 @@
 import SEO from "@/components/SEO";
 import { Link } from "react-router-dom";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 export default function Privacidade() {
   return (
@@ -10,6 +11,7 @@ export default function Privacidade() {
       <p className="text-muted-foreground">Esses dados são usados para analisar solicitações, entrar em contato e administrar a Comunidade GLP Brasil, e não ficam acessíveis publicamente.</p>
       <p className="text-muted-foreground">Para corrigir ou excluir seus dados, fale conosco pelo WhatsApp (62) 9361-8627.</p>
       <Link to="/" className="text-primary underline">Voltar ao site</Link>
+      <p className="text-sm text-muted-foreground"><CookieSettingsLink /></p>
     </main>
   );
 }

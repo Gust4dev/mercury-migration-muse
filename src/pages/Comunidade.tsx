@@ -7,6 +7,8 @@ import { routeFaqs } from "@/components/institutional/semantic-content";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { CookieSettingsLink } from "@/components/CookieConsent";
+import { trackEvent } from "@/lib/analytics";
 import { buildWhatsAppMessage, settleWithin, SUBMIT_TIMEOUT_MS } from "@/lib/comunidade-submit";
 import logo from "@/assets/mercury-logo.png";
 // Served from public/ because the main domain is hosted outside Lovable and cannot serve /__l5e/ CDN assets.
@@ -104,6 +106,7 @@ export default function Comunidade() {
     if (!r.success) {
       const errs: Record<string, string> = {};
       r.error.issues.forEach((i) => { errs[String(i.path[0])] = i.message; });
+      trackEvent("form_error", { form_id: "formulario", error_type: "validacao", error_fields: Object.keys(errs).join(",") });
       return setErrors(errs);
     }
     setErrors({}); setLoading(true);
@@ -131,6 +134,14 @@ export default function Comunidade() {
     } catch { /* segue para o WhatsApp */ }
     setLoading(false);
     track("Lead", { content_name: "Comunidade GLP Brasil" });
+    // GA4: somente nomes de eventos e motivos; nenhum dado preenchido é enviado.
+    const pending = !protocol ? "cadastro_nao_confirmado" : !sheetConfirmed ? "planilha_pendente" : null;
+    if (protocol) trackEvent("generate_lead", { form_id: "formulario", lead_type: "comunidade_glp" });
+    if (pending) {
+      trackEvent("form_error", { form_id: "formulario", error_type: pending });
+      trackEvent("whatsapp_fallback", { form_id: "formulario", reason: pending });
+    }
+    trackEvent("whatsapp_redirect", { form_id: "formulario", method: "automatico" });
     const msg = buildWhatsAppMessage({ perfil, revenda: f.revenda, whatsapp: f.whatsapp, cidade: f.cidade, estado: f.estado, bandeira, vendas: f.vendas, protocol, sheetConfirmed });
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     setDone({ protocol, url });
@@ -168,7 +179,7 @@ export default function Comunidade() {
             <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
             <h2 className="mt-3 text-xl font-bold">Cadastro recebido!</h2>
             <p className="mt-2 text-sm text-muted-foreground">{done.protocol && <>Protocolo <strong className="text-foreground">{done.protocol}</strong>. </>}Agora envie a mensagem no WhatsApp para concluir sua solicitação.</p>
-            <a href={done.url} onClick={() => track("Contact")} className="mt-5 flex h-14 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">ABRIR WHATSAPP</a>
+            <a href={`https://wa.me/${WA_NUMBER}`} onClick={(e) => { e.preventDefault(); track("Contact"); window.location.href = done.url; }} className="mt-5 flex h-14 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">ABRIR WHATSAPP</a>
           </div>
         ) : (
           <form id="formulario" aria-label="Cadastro na comunidade" onSubmit={submit} onFocusCapture={markStart} noValidate className="mt-8 space-y-4 rounded-3xl bg-background/60 p-4 sm:p-6 border border-border">
@@ -227,7 +238,7 @@ export default function Comunidade() {
           <div className="mt-4 border-t border-border">{routeFaqs["/comunidade"].map((e) => <details key={e.question} className="border-b border-border py-4"><summary className="cursor-pointer"><h3 className="inline text-base font-semibold">{e.question}</h3></summary><p className="mt-2 text-sm text-muted-foreground">{e.answer}</p></details>)}</div>
         </section>
       </main>
-      <footer className="py-6 text-center text-xs text-muted-foreground border-t border-border">Comunidade GLP Brasil — Uma iniciativa Mercury Gestora.</footer>
+      <footer className="py-6 text-center text-xs text-muted-foreground border-t border-border">Comunidade GLP Brasil — Uma iniciativa Mercury Gestora. <CookieSettingsLink /></footer>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/CookieConsent";
 import { Link } from "react-router-dom";
 import mercuryLogo from "@/assets/mercury-logo.png";
 import whatsappLogo from "@/assets/whatsapp-logo.png";
@@ -64,6 +65,7 @@ const Footer = () => {
           <p className="text-[10px] sm:text-xs text-muted-foreground">
             © {new Date().getFullYear()} Mercury Gestora. Todos os direitos reservados.
           </p>
+          <CookieSettingsLink className="mt-2 text-[10px] sm:text-xs text-muted-foreground" />
         </div>
       </div>
     </footer>

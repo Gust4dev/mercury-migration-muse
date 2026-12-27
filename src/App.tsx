@@ -8,6 +8,8 @@ import { useEffect, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { isPrivatePath } from "@/lib/seo";
 import { CartProvider } from "@/lib/loja/cart";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import CookieConsent from "@/components/CookieConsent";
 import Index from "./pages/Index.tsx";
 import VendiMais from "./pages/VendiMais.tsx";
 
@@ -159,6 +161,8 @@ export const AppNavigation = () => (
 const App = ({ dehydratedState }: AppProps) => (
   <AppProviders dehydratedState={dehydratedState}>
     <BrowserRouter>
+      <AnalyticsTracker />
+      <CookieConsent />
       <AppNavigation />
     </BrowserRouter>
     <Analytics />

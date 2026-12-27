@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Clock, Package, Truck } from "lucide-react";
 import SEO from "@/components/SEO";
 import LojaLayout from "@/components/loja/LojaLayout";
@@ -58,7 +58,9 @@ const PedidoPage = () => {
   const [params, setParams] = useSearchParams();
   const { toast } = useToast();
   const [numero, setNumero] = useState(params.get("numero") ?? "");
-  const [email, setEmail] = useState(params.get("email") ?? "");
+  // O e-mail viaja no estado da navegação, não no endereço, para não aparecer em ferramentas de medição.
+  const stateEmail = (useLocation().state as { email?: string } | null)?.email;
+  const [email, setEmail] = useState(params.get("email") ?? stateEmail ?? "");
   const [order, setOrder] = useState<OrderRow | null>(null);
   const [items, setItems] = useState<ItemRow[]>([]);
   const [approvals, setApprovals] = useState<
@@ -93,14 +95,15 @@ const PedidoPage = () => {
 
   useEffect(() => {
     const n = params.get("numero");
-    const e = params.get("email");
+    const e = params.get("email") ?? stateEmail;
     if (n && e) load(n, e);
+    if (n && params.get("email")) setParams({ numero: n }, { replace: true, state: { email: e } });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault();
-    setParams({ numero, email }, { replace: true });
+    setParams({ numero }, { replace: true, state: { email } });
     load(numero, email);
   };
 

@@ -86,7 +86,8 @@ const ContaPage = () => {
                 orders.map((o) => (
                   <Link
                     key={o.id}
-                    to={`/loja/pedido?numero=${o.order_number}&email=${encodeURIComponent(user.email ?? "")}`}
+                    to={`/loja/pedido?numero=${o.order_number}`}
+                    state={{ email: user.email ?? "" }}
                     className="flex justify-between text-sm py-2 border-b border-border/50 last:border-0 hover:text-primary"
                   >
                     <span>{o.order_number}</span>

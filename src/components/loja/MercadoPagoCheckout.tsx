@@ -230,7 +230,8 @@ const MercadoPagoCheckout = ({
           </div>
         </div>
         <Link
-          to={`/loja/pedido?numero=${orderNumber}&email=${encodeURIComponent(email)}`}
+          to={`/loja/pedido?numero=${orderNumber}`}
+          state={{ email }}
           className="inline-flex h-11 items-center px-6 rounded-md bg-primary text-primary-foreground font-bold"
         >
           Acompanhar pedido
@@ -427,7 +428,8 @@ const MercadoPagoCheckout = ({
             </p>
           )}
           <Link
-            to={`/loja/pedido?numero=${orderNumber}&email=${encodeURIComponent(email)}`}
+            to={`/loja/pedido?numero=${orderNumber}`}
+          state={{ email }}
             className="inline-block text-sm text-primary hover:underline"
           >
             Acompanhar pedido
