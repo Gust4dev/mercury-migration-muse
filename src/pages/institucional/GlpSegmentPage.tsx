@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, BarChart3, MessageCircle, Search, UserMinus } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { breadcrumb, serviceSchema } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
@@ -144,6 +145,19 @@ const GlpSegmentPage = () => {
           <figure className="mt-10 overflow-hidden rounded-2xl bg-institutional-white">
             <img src={campaignCapture} width={1210} height={275} alt="Captura real das campanhas no Google Ads com indicadores e gráfico do período" loading="lazy" decoding="async" className="w-full object-contain" />
           </figure>
+          <Dialog>
+            <DialogTrigger asChild><button type="button" className="mt-3 min-h-11 text-sm underline underline-offset-4 md:hidden">Ampliar captura do Google Ads</button></DialogTrigger>
+            <DialogContent className="institutional-site w-[calc(100%-2rem)] max-w-5xl rounded-xl p-4 [&>button:last-child]:hidden">
+              <div className="flex items-center justify-between gap-3">
+                <DialogTitle className="text-lg">Captura do Google Ads</DialogTitle>
+                <DialogClose asChild><button type="button" className="min-h-11 px-3 text-sm underline">Fechar imagem</button></DialogClose>
+              </div>
+              <DialogDescription>Deslize a imagem para os lados para consultar os indicadores e o gráfico.</DialogDescription>
+              <div className="overflow-x-auto rounded-lg" tabIndex={0} role="region" aria-label="Captura ampliada do Google Ads">
+                <img src={campaignCapture} width={1210} height={275} alt="Indicadores e gráfico das campanhas no Google Ads ampliados" className="block h-auto w-[1210px] max-w-none" />
+              </div>
+            </DialogContent>
+          </Dialog>
           <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <p className="max-w-3xl text-sm leading-6 text-institutional-white/65">Cliques não representam vendas, pedidos ou leads confirmados. Os números acima correspondem às campanhas apresentadas e não a todos os clientes da Mercury.</p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", "Conversar sobre campanhas — Mercury GLP")} className="institutional-button shrink-0 bg-institutional-yellow text-institutional-black">Conversar sobre minha revenda <ArrowUpRight size={17} /></a>

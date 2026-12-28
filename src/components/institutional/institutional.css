@@ -250,3 +250,73 @@
   background: hsl(var(--institutional-white));
 }
 .pd-screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* GLP only: compact mobile presentation; desktop and other routes stay unchanged. */
+@media (max-width: 767px) {
+  .institutional-glp-mobile { font-size: 1rem; }
+  .institutional-glp-mobile .institutional-container { width: calc(100% - 2rem); }
+  .institutional-glp-mobile main { scroll-margin-top: 76px; }
+  .institutional-glp-mobile main section { padding-block: 36px; scroll-margin-top: 76px; }
+  .institutional-glp-mobile main h1 { font-size: clamp(1.875rem, 7.9vw, 2.125rem); line-height: 1.1; }
+  .institutional-glp-mobile main h2 { font-size: clamp(1.5rem, 6.5vw, 1.75rem); line-height: 1.15; }
+  .institutional-glp-mobile main h3 { font-size: 1.125rem; line-height: 1.3; }
+  .institutional-glp-mobile main p { font-size: 0.9375rem; line-height: 1.5; }
+  .institutional-glp-mobile main .text-sm,
+  .institutional-glp-mobile main figcaption { font-size: 0.875rem; line-height: 1.45; }
+  .institutional-glp-mobile main .text-xs,
+  .institutional-glp-mobile main .institutional-eyebrow { font-size: 0.75rem; line-height: 1.45; }
+  .institutional-glp-mobile .institutional-button { min-height: 46px; padding: 11px 12px; font-size: 0.9375rem; }
+  .institutional-glp-mobile main .grid { min-width: 0; gap: 16px; }
+  .institutional-glp-mobile main .grid > * { min-width: 0; }
+  .institutional-glp-mobile main :is(.mt-4, .mt-5, .mt-6) { margin-top: 12px; }
+  .institutional-glp-mobile main :is(.mt-7, .mt-8, .mt-9, .mt-10, .mt-12) { margin-top: 20px; }
+  .institutional-glp-mobile main :is(.rounded-2xl, .rounded-\[20px\]) { border-radius: 14px; }
+
+  .institutional-glp-mobile header > .institutional-container { height: 60px; gap: 12px; }
+  .institutional-glp-mobile header > .institutional-container > a { gap: 8px; }
+  .institutional-glp-mobile header > .institutional-container > a img { height: 34px; }
+  .institutional-glp-mobile header > .institutional-container > a span { font-size: 1.125rem; }
+  .institutional-glp-mobile header > .institutional-container > button { min-width: 44px; min-height: 44px; }
+  .institutional-glp-mobile header > .fixed { top: 60px; padding: 12px 16px 24px; }
+
+  .institutional-glp-mobile main section[data-ga-section="hero"] { padding-top: 84px; padding-bottom: 32px; }
+  .institutional-glp-mobile [data-ga-section="hero"] > .grid { gap: 24px; }
+  .institutional-glp-mobile [data-ga-section="hero"] .flex.items-center { gap: 10px; }
+  .institutional-glp-mobile [data-ga-section="hero"] .flex.items-center img { width: 40px; height: 40px; border-radius: 10px; }
+  .institutional-glp-mobile [data-ga-section="hero"] h1 { margin-top: 16px; }
+  .institutional-glp-mobile [data-ga-section="hero"] h1 + p { margin-top: 12px; }
+  .institutional-glp-mobile [data-ga-section="hero"] .flex.flex-col { margin-top: 16px; flex-direction: column; gap: 10px; }
+
+  .institutional-glp-mobile .institutional-glp-logos .institutional-container { margin-bottom: 16px; gap: 12px; }
+  .institutional-glp-mobile .institutional-marquee > div > div { width: 88px; height: 88px; }
+  .institutional-glp-mobile [data-ga-section="desafios"] article { position: relative; padding-top: 14px; }
+  .institutional-glp-mobile [data-ga-section="desafios"] article > svg { position: absolute; top: 16px; left: 0; width: 20px; height: 20px; }
+  .institutional-glp-mobile [data-ga-section="desafios"] article h3 { margin-top: 0; padding-left: 30px; }
+  .institutional-glp-mobile [data-ga-section="metodologia"] article { padding-top: 12px; }
+  .institutional-glp-mobile [data-ga-section="metodologia"] article > p:first-child { float: left; margin-right: 10px; }
+  .institutional-glp-mobile [data-ga-section="metodologia"] article h3 { margin-top: 0; }
+
+  .institutional-glp-mobile [data-ga-section="resultados"] .grid.lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .institutional-glp-mobile [data-ga-section="resultados"] .grid.lg\:grid-cols-4 > div { padding: 14px 10px; border: 1px solid hsl(var(--institutional-white) / .18); border-radius: 12px; background: hsl(var(--institutional-graphite)); }
+  .institutional-glp-mobile [data-ga-section="resultados"] .grid.lg\:grid-cols-4 > div > p:first-child { font-size: clamp(1.5rem, 6.3vw, 1.75rem); line-height: 1.15; }
+  .institutional-glp-mobile [data-ga-section="resultados"] .grid.lg\:grid-cols-4 > div > p:last-child { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; }
+  .institutional-glp-mobile [data-ga-section="resultados"] figure img { display: block; height: auto; }
+  .institutional-glp-mobile [data-ga-section="resultados"] .flex.flex-col { gap: 16px; }
+  .institutional-glp-mobile [data-ga-section="presenca-digital"] figure > .flex { height: auto; min-height: 100px; }
+  .institutional-glp-mobile [data-ga-section="presenca-digital"] figure > .flex img { height: auto; }
+  .institutional-glp-mobile [data-ga-section="presenca-digital"] figcaption { padding: 12px 4px 4px; }
+  .institutional-glp-mobile [data-ga-section="tecnologia"] ul { font-size: 0.9375rem; gap: 10px; }
+  .institutional-glp-mobile .community-map { max-width: 320px; }
+  .institutional-glp-mobile .community-map svg { max-height: 300px; }
+  .institutional-glp-mobile [data-ga-section="comunidade"] .grid-cols-3 { gap: 12px; }
+  .institutional-glp-mobile [data-ga-section="comunidade"] .grid-cols-3 > div > p:first-child { font-size: 1.75rem; line-height: 1.1; }
+  .institutional-glp-mobile [data-ga-section="comunidade"] .grid-cols-3 > div > p:last-child { margin-top: 8px; font-size: 0.8125rem; }
+  .institutional-glp-mobile main details { padding-block: 14px; }
+  .institutional-glp-mobile main summary { line-height: 1.4; }
+  .institutional-glp-mobile main dl dt { font-size: 1.125rem; line-height: 1.3; }
+  .institutional-glp-mobile main dl dd > p:first-child { font-size: 1.75rem; line-height: 1.15; }
+  .institutional-glp-mobile footer { padding-block: 36px 24px; }
+  .institutional-glp-mobile footer .grid { gap: 24px 16px; }
+  .institutional-glp-mobile footer .pb-12 { padding-bottom: 24px; }
+  .institutional-glp-mobile footer a { overflow-wrap: anywhere; }
+}

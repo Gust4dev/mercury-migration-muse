@@ -1,3 +1,8 @@
+## Otimização mobile Mercury GLP
+- [x] Compactar tipografia, cabeçalho, capa e seções exclusivamente no mobile GLP
+- [x] Apresentar resultados em grid 2×2 e preservar captura, conteúdo e links
+- [x] Validar 320, 360, 390, 412 e 430px, alturas reduzidas e preservação do desktop e demais páginas
+
 ## Página Presença Digital — concluída no preview
 - [x] Colocar a captura da busca do Google em um mockup de celular quadrado e centralizado na capa
 - [x] Reorganizar a página em jornada do consumidor, apresentações reais e atuação da Mercury

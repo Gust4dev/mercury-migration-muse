@@ -9,7 +9,7 @@ import "./institutional.css";
 const InstitutionalLayout = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
   return (
-  <div className="institutional-site min-h-screen bg-institutional-white font-institutional text-institutional-black">
+  <div className={`institutional-site min-h-screen bg-institutional-white font-institutional text-institutional-black${pathname === "/segmentos/glp" ? " institutional-glp-mobile" : ""}`}>
     <a
       href="#conteudo-institucional"
       className="institutional-skip-link bg-institutional-yellow px-4 py-3 text-institutional-black"
