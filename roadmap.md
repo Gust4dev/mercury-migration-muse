@@ -1,3 +1,8 @@
+## Página Presença Digital — concluída no preview
+- [x] Colocar a captura da busca do Google em um mockup de celular quadrado e centralizado na capa
+- [x] Reorganizar a página em jornada do consumidor, apresentações reais e atuação da Mercury
+- [x] Validar em 390px e 1440px sem publicar
+
 ## Carrossel exclusivo Mercury GLP
 - [x] Reutilizar carrossel da Home com logos existentes e nove anexos identificados, preservando marcas completas
 - [x] Validar movimento, pausa, mobile, movimento reduzido e preservação da Home

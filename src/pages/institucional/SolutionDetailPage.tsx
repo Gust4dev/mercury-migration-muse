@@ -8,11 +8,12 @@ import PageHero from "@/components/institutional/PageHero";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
 import Reveal from "@/components/institutional/Reveal";
 import { getSolution, solutionDetails, segmentDetails } from "@/components/institutional/data";
+import PresencaDigitalPage, { PRESENCA_DIGITAL_SEO } from "./PresencaDigitalPage";
 import { trackInstitutionalEvent, WHATSAPP_URL } from "@/components/institutional/config";
 
 const SOLUTION_SEO: Record<string, { title: string; description: string }> = {
   "gestao-de-trafego": { title: "Gestão de Tráfego Pago (Google e Meta Ads) | Mercury", description: "Gestão de tráfego pago no Google Ads, Instagram e Facebook com foco em gerar clientes e vendas, com acompanhamento de resultados pela Mercury Gestora." },
-  "presenca-digital": { title: "Presença Digital e Perfil da Empresa no Google | Mercury", description: "Organize a presença digital da sua empresa e seu Perfil da Empresa no Google para facilitar a descoberta local, o contato e o relacionamento com clientes." },
+  "presenca-digital": PRESENCA_DIGITAL_SEO,
   automacao: { title: "Automação de Atendimento e WhatsApp | Mercury", description: "Automação de atendimento no WhatsApp, CRM e fluxos comerciais para responder mais rápido, organizar contatos e vender mais com a Mercury Nexus®." },
   "inteligencia-comercial": { title: "Inteligência Comercial e Remarketing | Mercury Gestora", description: "Estruture relacionamento, remarketing e recuperação de clientes com análise de dados comerciais e estratégias de recorrência da Mercury Gestora." },
 };
@@ -21,6 +22,8 @@ const SolutionDetailPage = () => {
   const { slug } = useParams();
   const solution = getSolution(slug);
   if (!solution) return <NotFound />;
+
+  if (solution.slug === "presenca-digital") return <PresencaDigitalPage />;
 
   return (
     <>
