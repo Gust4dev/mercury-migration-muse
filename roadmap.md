@@ -1,3 +1,8 @@
+## Carrossel exclusivo Mercury GLP
+- [x] Reutilizar carrossel da Home com logos existentes e nove anexos identificados, preservando marcas completas
+- [x] Validar movimento, pausa, mobile, movimento reduzido e preservação da Home
+- [ ] Adicionar símbolo vermelho sem texto — aguarda nome da empresa
+
 ## Reformulação comercial Mercury GLP — concluída no preview
 - [x] Aplicar a nova apresentação visual somente em `/segmentos/glp`, preservando SEO, FAQs, rastreamentos e integrações
 - [x] Otimizar as imagens reais enviadas e reutilizar capturas autorizadas da Mercury Nexus

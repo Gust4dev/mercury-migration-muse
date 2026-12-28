@@ -5,6 +5,7 @@ import { breadcrumb, serviceSchema } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
 import InstitutionalCta from "@/components/institutional/InstitutionalCta";
 import GlpEcosystem from "@/components/institutional/GlpEcosystem";
+import HomeLogos from "@/components/institutional/HomeLogos";
 import BrazilCommunityMap from "@/components/institutional/BrazilCommunityMap";
 import { communityAuthority, nexusCaptures } from "@/components/institutional/authority";
 import { getSegment } from "@/components/institutional/data";
@@ -20,6 +21,16 @@ import campaignCapture from "@/assets/institutional/glp-campanhas-google.webp";
 import mouragas from "@/assets/logos/mouragas.png";
 import diskPopular from "@/assets/logos/disk-popular.png";
 import fernandesGas from "@/assets/logos/fernandes-gas.jpg";
+import consigaz from "@/assets/logos/consigaz.png";
+import chamaViva from "@/assets/logos/chama-viva.webp";
+import realGas from "@/assets/logos/real-gas-agua.webp";
+import fogoGas from "@/assets/logos/fogo-gas.webp";
+import imperioGas from "@/assets/logos/imperio-gas-agua.webp";
+import viniGas from "@/assets/logos/vini-gas-agua.webp";
+import divino from "@/assets/logos/divino-emporio.webp";
+import fastGas from "@/assets/logos/fast-gas.webp";
+import goias from "@/assets/logos/goias-distribuidora.webp";
+import muniz from "@/assets/logos/muniz-gas.webp";
 
 const pains = [
   { icon: Search, title: "Seus concorrentes aparecem primeiro no Google.", text: "Quando sua revenda não aparece nas buscas da região, o consumidor pode encontrar e chamar outro fornecedor antes de conhecer sua empresa." },
@@ -46,6 +57,16 @@ const clientLogos = [
   { name: "Moura Gás", logo: mouragas },
   { name: "Disk Gás Popular", logo: diskPopular },
   { name: "Fernandes Gás", logo: fernandesGas },
+  { name: "Consigaz", logo: consigaz },
+  { name: "Chama Viva Gás e Água", logo: chamaViva },
+  { name: "Real Gás e Água", logo: realGas },
+  { name: "Fogo Gás", logo: fogoGas },
+  { name: "Império Gás e Água", logo: imperioGas },
+  { name: "Vini Gás e Água", logo: viniGas },
+  { name: "Divino Empório e Conveniência", logo: divino },
+  { name: "Fast Gás", logo: fastGas },
+  { name: "Goiás Distribuidora", logo: goias },
+  { name: "Muniz Gás", logo: muniz },
 ];
 
 const profiles = [
@@ -84,17 +105,7 @@ const GlpSegmentPage = () => {
         </div>
       </section>
 
-      <section data-ga-section="autoridade" className="border-b border-institutional-line/70 bg-institutional-light py-10 sm:py-12">
-        <div className="institutional-container flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-lg">
-            <p className="institutional-eyebrow text-institutional-muted">EXPERIÊNCIA NO MERCADO DE GLP</p>
-            <h2 className="mt-3 text-2xl leading-tight sm:text-3xl">Revendas que fazem parte da nossa trajetória.</h2>
-          </div>
-          <div className="grid grid-cols-3 gap-3 sm:gap-4" aria-label="Clientes Mercury no mercado de GLP">
-            {clientLogos.map((client) => <div key={client.name} className="h-24 w-24 overflow-hidden rounded-2xl sm:h-28 sm:w-28"><img src={client.logo} alt={client.name} loading="lazy" className="h-full w-full object-cover object-center" /></div>)}
-          </div>
-        </div>
-      </section>
+      <HomeLogos glp logos={clientLogos} title="Revendas de gás que fazem parte da nossa trajetória." />
 
       <section data-ga-section="desafios" className="bg-institutional-white py-14 sm:py-16">
         <div className="institutional-container grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">

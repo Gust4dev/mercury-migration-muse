@@ -113,6 +113,11 @@
   animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .institutional-site .institutional-glp-logos { overflow-x: auto; }
+  .institutional-glp-logos .institutional-marquee > [aria-hidden="true"] { display: none; }
+}
+
 @keyframes institutional-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
