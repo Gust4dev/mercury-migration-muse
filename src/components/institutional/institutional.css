@@ -113,6 +113,9 @@
   animation-play-state: paused;
 }
 
+.institutional-glp-logos:focus-within .institutional-marquee { animation-play-state: paused; }
+.institutional-glp-logos:focus-visible { outline: 2px solid hsl(var(--institutional-yellow)); outline-offset: -2px; }
+
 @media (prefers-reduced-motion: reduce) {
   .institutional-site .institutional-glp-logos { overflow-x: auto; }
   .institutional-glp-logos .institutional-marquee > [aria-hidden="true"] { display: none; }

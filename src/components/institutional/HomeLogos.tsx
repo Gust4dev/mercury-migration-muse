@@ -1,4 +1,3 @@
-import { useState } from "react";
 import boticario from "@/assets/logos/boticario.png";
 import jaguar from "@/assets/logos/jaguar.png";
 import mouragas from "@/assets/logos/mouragas.png";
@@ -51,18 +50,14 @@ const LogoRow = ({ hidden = false, logos = clients, preserveOriginal = false }: 
 );
 
 const HomeLogos = ({ logos = clients, title = "Empresas e marcas que fazem parte da nossa trajetória.", glp = false }: { logos?: ClientLogo[]; title?: string; glp?: boolean }) => {
-  const [paused, setPaused] = useState(false);
   return (
-  <section className={`overflow-hidden border-b border-institutional-line/70 bg-institutional-light py-10 sm:py-14 ${glp ? "institutional-glp-logos" : ""}`} aria-label={glp ? "Clientes do segmento GLP" : "Empresas e marcas"} data-ga-section={glp ? "autoridade" : undefined}>
+  <section className={`overflow-hidden border-b border-institutional-line/70 bg-institutional-light py-10 sm:py-14 ${glp ? "institutional-glp-logos" : ""}`} aria-label={glp ? "Clientes do segmento GLP" : "Empresas e marcas"} data-ga-section={glp ? "autoridade" : undefined} tabIndex={glp ? 0 : undefined}>
     <div className={glp ? "institutional-container mb-8 flex flex-wrap items-center justify-between gap-5" : "institutional-container mb-8"}>
       <h2 className="max-w-xl text-2xl leading-tight text-institutional-black sm:text-3xl">
         {title}
       </h2>
-      {glp && <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="rounded-xl border border-institutional-line px-4 py-2 text-sm text-institutional-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-        {paused ? "Retomar animação" : "Pausar animação"}
-      </button>}
     </div>
-    <div className="institutional-marquee flex" style={glp && paused ? { animationPlayState: "paused" } : undefined}>
+    <div className="institutional-marquee flex">
       <LogoRow logos={logos} preserveOriginal={glp} />
       <LogoRow logos={logos} preserveOriginal={glp} hidden />
     </div>

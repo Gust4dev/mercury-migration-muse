@@ -87,9 +87,6 @@ const PresencaDigitalPage = () => {
                 </div>
               </div>
             </div>
-            <figcaption className="mt-4 text-center text-xs leading-5 text-institutional-white/55">
-              Captura real de resultados locais no Google. A área do mapa foi desfocada para ocultar a localização de quem pesquisou.
-            </figcaption>
           </figure>
         </div>
       </section>
@@ -139,9 +136,6 @@ const PresencaDigitalPage = () => {
               <button type="button" aria-label="Próximo exemplo" onClick={() => moveProfile(1)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-institutional-line"><ArrowRight size={18} /></button>
             </div>
           </div>
-          <p className="mt-5 text-xs leading-5 text-institutional-muted">
-            Indicadores correspondentes às capturas fornecidas; não representam necessariamente resultados gerados pela Mercury.
-          </p>
         </div>
       </section>
 

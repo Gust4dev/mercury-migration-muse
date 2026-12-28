@@ -1,3 +1,7 @@
+## Limpeza visual GLP e Presença Digital
+- [x] Retirar os avisos e o botão de pausa indicados nas capturas, mantendo a Home intacta
+- [x] Restaurar o mapa original visível na captura do smartphone e validar as duas páginas
+
 ## Padrão mobile compartilhado GLP e Presença Digital
 - [x] Reutilizar apresentação compacta somente nas duas páginas, preservando o desktop
 - [x] Compactar jornada, serviços e links; permitir navegação manual nos três exemplos reais

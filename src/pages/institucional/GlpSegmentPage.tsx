@@ -159,7 +159,6 @@ const GlpSegmentPage = () => {
             </DialogContent>
           </Dialog>
           <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-3xl text-sm leading-6 text-institutional-white/65">Cliques não representam vendas, pedidos ou leads confirmados. Os números acima correspondem às campanhas apresentadas e não a todos os clientes da Mercury.</p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackInstitutionalEvent("Contact", "Conversar sobre campanhas — Mercury GLP")} className="institutional-button shrink-0 bg-institutional-yellow text-institutional-black">Conversar sobre minha revenda <ArrowUpRight size={17} /></a>
           </div>
         </div>
@@ -184,7 +183,6 @@ const GlpSegmentPage = () => {
               <figcaption className="p-3"><h3 className="text-xl">{profile.name}</h3><p className="mt-1 text-sm text-institutional-muted">{profile.location}</p><p className="mt-2 text-sm">{profile.rating}</p></figcaption>
             </figure>)}
           </div>
-          <p className="mt-5 text-xs leading-5 text-institutional-muted">Indicadores correspondentes às capturas fornecidas; não representam necessariamente resultados gerados pela Mercury.</p>
         </div>
       </section>
 
