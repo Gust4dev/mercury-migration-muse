@@ -9,7 +9,7 @@ import "./institutional.css";
 const InstitutionalLayout = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
   return (
-  <div className={`institutional-site min-h-screen bg-institutional-white font-institutional text-institutional-black${pathname === "/segmentos/glp" ? " institutional-glp-mobile" : ""}`}>
+  <div className={`institutional-site min-h-screen bg-institutional-white font-institutional text-institutional-black${["/segmentos/glp", "/solucoes/presenca-digital"].includes(pathname) ? " institutional-compact-mobile" : ""}${pathname === "/solucoes/presenca-digital" ? " institutional-pd-mobile" : ""}`}>
     <a
       href="#conteudo-institucional"
       className="institutional-skip-link bg-institutional-yellow px-4 py-3 text-institutional-black"

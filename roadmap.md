@@ -1,3 +1,8 @@
+## Padrão mobile compartilhado GLP e Presença Digital
+- [x] Reutilizar apresentação compacta somente nas duas páginas, preservando o desktop
+- [x] Compactar jornada, serviços e links; permitir navegação manual nos três exemplos reais
+- [x] Validar cinco larguras, altura reduzida, carrossel manual e preservação das demais páginas
+
 ## Otimização mobile Mercury GLP
 - [x] Compactar tipografia, cabeçalho, capa e seções exclusivamente no mobile GLP
 - [x] Apresentar resultados em grid 2×2 e preservar captura, conteúdo e links

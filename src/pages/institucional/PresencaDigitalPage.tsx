@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Camera, MapPin, Megaphone, MessageCircle, Phone, Search, ShieldCheck, Star, ThumbsUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import SEO from "@/components/SEO";
 import { breadcrumb, serviceSchema } from "@/lib/seo";
 import InstitutionalLayout from "@/components/institutional/InstitutionalLayout";
@@ -42,7 +43,13 @@ const profiles = [
   { name: "Gás Express Sul da Ilha", location: "Florianópolis, SC", rating: "4,6 estrelas e 22 avaliações", image: expressProfile, width: 941, height: 311, alt: "Perfil público da Gás Express Sul da Ilha no Google, com 4,6 estrelas e 22 avaliações" },
 ];
 
-const PresencaDigitalPage = () => (
+const PresencaDigitalPage = () => {
+  const profilesRef = useRef<HTMLDivElement>(null);
+  const moveProfile = (direction: number) => {
+    const row = profilesRef.current;
+    if (row) row.scrollBy({ left: direction * (row.firstElementChild!.getBoundingClientRect().width + 16), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  return (
   <>
     <SEO
       title={PRESENCA_DIGITAL_SEO.title}
@@ -111,7 +118,7 @@ const PresencaDigitalPage = () => (
         <div className="institutional-container">
           <p className="institutional-eyebrow text-institutional-muted">EXEMPLOS REAIS</p>
           <h2 className="institutional-title mt-4 max-w-3xl text-3xl sm:text-4xl">Como sua empresa pode ser apresentada no Google</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div ref={profilesRef} className="pd-profile-carousel mt-10 grid gap-5 md:grid-cols-3" role="region" aria-label="Exemplos reais de empresas no Google" tabIndex={0}>
             {profiles.map((profile) => (
               <figure key={profile.name} className="rounded-2xl border border-institutional-line/70 bg-institutional-white p-3">
                 <div className="flex h-52 items-center justify-center overflow-hidden rounded-xl bg-institutional-light">
@@ -124,6 +131,13 @@ const PresencaDigitalPage = () => (
                 </figcaption>
               </figure>
             ))}
+          </div>
+          <div className="pd-profile-controls hidden">
+            <p className="text-sm text-institutional-muted">Deslize para ver mais empresas</p>
+            <div className="flex gap-2">
+              <button type="button" aria-label="Exemplo anterior" onClick={() => moveProfile(-1)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-institutional-line"><ArrowRight size={18} className="rotate-180" /></button>
+              <button type="button" aria-label="Próximo exemplo" onClick={() => moveProfile(1)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-institutional-line"><ArrowRight size={18} /></button>
+            </div>
           </div>
           <p className="mt-5 text-xs leading-5 text-institutional-muted">
             Indicadores correspondentes às capturas fornecidas; não representam necessariamente resultados gerados pela Mercury.
@@ -155,7 +169,7 @@ const PresencaDigitalPage = () => (
         </div>
       </section>
 
-      <section className="bg-institutional-white py-12">
+      <section className="pd-explore bg-institutional-white py-12">
         <div className="institutional-container flex flex-wrap items-center gap-x-8 gap-y-4">
           <p className="mr-4 text-sm text-institutional-muted">Explore também:</p>
           {solutionDetails.filter((item) => item.slug !== "presenca-digital").map((item) => (
@@ -171,5 +185,6 @@ const PresencaDigitalPage = () => (
     </InstitutionalLayout>
   </>
 );
+};
 
 export default PresencaDigitalPage;
